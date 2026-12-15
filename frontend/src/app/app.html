@@ -1,0 +1,142 @@
+<a class="skip-link" href="#contenido">Saltar al contenido</a> @if(!ready()){
+<main class="loading" aria-busy="true">Cargando TraceQA…</main>
+} @else if(!api.user()){
+<t-login />
+}@else{
+<header class="topnav">
+  <a routerLink="/" class="brand" aria-label="TraceQA, inicio"
+    ><img
+      class="brand-light"
+      src="/branding/traceqa-light.svg"
+      alt="TraceQA" /><img
+      class="brand-dark"
+      src="/branding/traceqa-dark.svg"
+      alt="TraceQA"
+  /></a>
+  <nav aria-label="Navegación principal">
+    @for(link of links;track link[0]){<a
+      [routerLink]="'/'+link[0]"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{exact:link[0]===''}"
+      #active="routerLinkActive"
+      [attr.aria-current]="active.isActive?'page':null"
+      ><t-icon [name]="link[2]" /><span>{{link[1]}}</span></a
+    >}
+  </nav>
+  <div class="nav-tools">
+    <button
+      class="icon-button"
+      aria-label="Notificaciones"
+      [attr.aria-expanded]="notifications()"
+      (click)="showNotifications()"
+    >
+      <t-icon name="bell" /></button
+    ><button
+      class="avatar"
+      [attr.aria-label]="'Menú de cuenta '+initials()"
+      [attr.aria-expanded]="menu()"
+      (click)="toggleAccount()"
+    >
+      <span aria-hidden="true"
+        >{{(api.user()!.name[0]||'Q')+(api.user()!.surname[0]||'A')}}</span
+      >
+    </button>
+  </div>
+</header>
+<div class="contextbar">
+  <div class="context-left">
+    <span class="context-label">Proyecto</span
+    ><label class="sr-only" for="project-context">Proyecto seleccionado</label
+    ><select
+      id="project-context"
+      [ngModel]="api.projectId()"
+      (ngModelChange)="changeProject($event)"
+    >
+      @for(project of api.projects();track project.id){
+      <option [value]="project.id">{{project.title}}</option>
+      }</select
+    >@if(projectDemo()){<span class="demo-tag">DATOS DE DEMOSTRACIÓN</span>}
+  </div>
+  <div class="context-right">
+    <a routerLink="/proyectos">Proyectos</a
+    ><a routerLink="/quality-gates">Quality Gates</a
+    ><a routerLink="/integraciones">Integraciones</a
+    ><a routerLink="/auditoria">Auditoría</a
+    ><a routerLink="/configuracion" aria-label="Configuración"
+      ><t-icon name="settings-2"
+    /></a>
+  </div>
+</div>
+@if(menu()){
+<aside class="account-menu" aria-label="Cuenta">
+  <strong>{{api.user()!.name}} {{api.user()!.surname}}</strong
+  ><small>{{api.user()!.email}}</small
+  ><a routerLink="/perfil" (click)="menu.set(false)">Mi perfil y seguridad</a
+  ><label
+    >Apariencia<select
+      aria-label="Apariencia"
+      [value]="theme.selected()"
+      (change)="appearance($any($event.target).value)"
+    >
+      <option value="light">Claro</option>
+      <option value="dark">Oscuro</option>
+      <option value="system">Sistema</option>
+    </select></label
+  ><button (click)="logout()">Cerrar sesión</button>
+</aside>
+} @if(notifications()){
+<aside class="notifications" aria-label="Avisos">
+  <div class="section-title">
+    <h2>Notificaciones</h2>
+    <button
+      class="icon-button"
+      aria-label="Cerrar notificaciones"
+      (click)="notifications.set(false)"
+    >
+      <t-icon name="x" />
+    </button>
+  </div>
+  @for(alert of alerts();track alert.id){
+  <article>
+    <p>{{alert.activity.action}} · {{alert.activity.entity}}</p>
+    @if(!alert.read){<button class="text-button" (click)="read(alert.id)">
+      Marcar como leída</button
+    >}@else{<small>Leída</small>}
+  </article>
+  }@empty{
+  <p class="empty">
+    No hay notificaciones. Las nuevas operaciones aparecerán aquí.
+  </p>
+  }
+</aside>
+}
+<main id="contenido" class="workspace">
+  <div class="release-context">
+    <label for="release-context">Alcance de la entrega</label
+    ><select
+      id="release-context"
+      [ngModel]="api.releaseId()"
+      (ngModelChange)="changeRelease($event)"
+    >
+      <option [ngValue]="null">Todas las releases</option>
+      @for(release of api.releases();track release.id){
+      <option [value]="release.id">Release {{release['version']}}</option>
+      }
+    </select>
+  </div>
+  <router-outlet />
+</main>
+<footer class="app-footer">
+  <span>TraceQA <span class="muted">Quality & Traceability Platform</span></span
+  ><span>Entorno local · v0.1.0</span>
+</footer>
+@if(api.notice()){
+<div class="toast" role="status">{{api.notice()}}</div>
+} @if(api.error()){
+<div class="toast error" role="alert">
+  <span>{{api.error()}}</span
+  ><button aria-label="Cerrar aviso" (click)="api.error.set('')">
+    <t-icon name="x" />
+  </button>
+</div>
+} }

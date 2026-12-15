@@ -1,0 +1,33 @@
+name: traceqa-test
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: traceqa_e2e_test
+    tmpfs: ['/var/lib/postgresql/data']
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d traceqa_e2e_test']
+      interval: 3s
+      retries: 20
+  api:
+    image: traceqa-api:latest
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/traceqa_e2e_test
+      ALLOWED_ORIGIN: http://localhost:${TRACEQA_TEST_WEB_PORT:-5195}
+    ports: ['127.0.0.1:${TRACEQA_TEST_API_PORT:-8095}:8094']
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8094/api/health')"]
+      interval: 3s
+      retries: 20
+  web:
+    image: traceqa-web:latest
+    ports: ['127.0.0.1:${TRACEQA_TEST_WEB_PORT:-5195}:8080']
+    depends_on:
+      api:
+        condition: service_healthy

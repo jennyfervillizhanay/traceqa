@@ -1,0 +1,22 @@
+# Plantilla de referencia, fuera de .github/workflows: no se ejecuta automáticamente.
+# Requiere un runner con acceso de red a tu propia instalación y una sesión
+# autorizada creada para la tarea, almacenada como secretos del repositorio.
+name: Importar resultados en TraceQA
+on: workflow_dispatch
+jobs:
+  import:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enviar resultados propios validados
+        env:
+          TRACEQA_URL: ${{ secrets.TRACEQA_URL }}
+          TRACEQA_COOKIE: ${{ secrets.TRACEQA_COOKIE }}
+          TRACEQA_CSRF: ${{ secrets.TRACEQA_CSRF }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            -H 'Content-Type: application/json' \
+            -H "Cookie: traceqa_session=${TRACEQA_COOKIE}" \
+            -H "X-CSRF-Token: ${TRACEQA_CSRF}" \
+            --data-binary @examples/results.json \
+            "${TRACEQA_URL}/api/v1/imports/results?release_id=1"

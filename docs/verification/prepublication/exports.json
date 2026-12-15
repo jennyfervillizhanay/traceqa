@@ -1,0 +1,146 @@
+{
+  "metrics": {
+    "requirements": 120,
+    "covered": 108,
+    "planned": 240,
+    "executed": 216,
+    "passed": 198,
+    "failed": 18,
+    "pending": 24,
+    "open_defects": 18,
+    "critical": 2,
+    "coverage": 90.0,
+    "approval": 91.7,
+    "progress": 90.0,
+    "traceability": 90.0,
+    "mandatory": 100.0
+  },
+  "reports": [
+    {
+      "report": "executive",
+      "pdf_bytes": 362283,
+      "pdf_sha256": "478e7282bb278ab5b06f2a2f13f5e2a00166a52aecb9183dbf4d7233fefb53eb",
+      "pdf_pages": 9,
+      "pdf_page_issues": [],
+      "xlsx_bytes": 314809,
+      "xlsx_sha256": "ae4197adeec483354abe53d9f8865f7f43a5d6342cd4416cce1adfd14b41fecb",
+      "xlsx_sheets": [
+        "Resumen",
+        "Distribuci\u00f3n",
+        "Trazabilidad",
+        "Quality Gates"
+      ],
+      "reconciliation": 0
+    },
+    {
+      "report": "coverage",
+      "pdf_bytes": 360782,
+      "pdf_sha256": "5e7a44bc37501821967a5debb239881e0f5f0868e597ae895d7eb6d5b6fc1df2",
+      "pdf_pages": 8,
+      "pdf_page_issues": [],
+      "xlsx_bytes": 313391,
+      "xlsx_sha256": "1af8287f6d1cd8aa41f1f18f4f7ad32400be321f1e133a76917319b9405b0017",
+      "xlsx_sheets": [
+        "Resumen",
+        "Distribuci\u00f3n",
+        "Trazabilidad"
+      ],
+      "reconciliation": 0
+    },
+    {
+      "report": "execution",
+      "pdf_bytes": 375303,
+      "pdf_sha256": "ae2ff96225329761f9e86c03b3f629d39a92ba4043d70872fbe1b524feb63c38",
+      "pdf_pages": 16,
+      "pdf_page_issues": [],
+      "xlsx_bytes": 317766,
+      "xlsx_sha256": "4d6eb9ee4c457700aaae85a2fe219950bc98192fa14a3933701e81221ebb9d38",
+      "xlsx_sheets": [
+        "Resumen",
+        "Distribuci\u00f3n",
+        "Ejecuciones"
+      ],
+      "reconciliation": 0
+    },
+    {
+      "report": "defects",
+      "pdf_bytes": 349306,
+      "pdf_sha256": "2d8c914dfed5d11a4d16f84ba3d4853def82d4e522bc0fde610cd592b8a5ad00",
+      "pdf_pages": 3,
+      "pdf_page_issues": [],
+      "xlsx_bytes": 309894,
+      "xlsx_sha256": "2ebca9387b2f6d32b8ac0db60b5ca167a84dbdb4e4c8ee69c4ca3e6f662696a1",
+      "xlsx_sheets": [
+        "Resumen",
+        "Distribuci\u00f3n",
+        "Defectos"
+      ],
+      "reconciliation": 0
+    },
+    {
+      "report": "traceability",
+      "pdf_bytes": 360790,
+      "pdf_sha256": "3244361d3a2345548862b28bc4fad51ba147831f5c3993389cf7ae73fd0023d7",
+      "pdf_pages": 8,
+      "pdf_page_issues": [],
+      "xlsx_bytes": 313386,
+      "xlsx_sha256": "c444262291e04e22d37be7c0db9148a1f5599869bdea96cbdea6b45bfc926b24",
+      "xlsx_sheets": [
+        "Resumen",
+        "Distribuci\u00f3n",
+        "Trazabilidad"
+      ],
+      "reconciliation": 0
+    },
+    {
+      "report": "gates",
+      "pdf_bytes": 347557,
+      "pdf_sha256": "a533c0722fde7d15ba17c1a6bd99975919ebbe2a5372da89a5c743e29c70697f",
+      "pdf_pages": 2,
+      "pdf_page_issues": [],
+      "xlsx_bytes": 309271,
+      "xlsx_sha256": "428dccfdc91aa2c517a1985f3054ef4147625875f8de6aa94867972fe76b0f28",
+      "xlsx_sheets": [
+        "Resumen",
+        "Distribuci\u00f3n",
+        "Quality Gates"
+      ],
+      "reconciliation": 0
+    },
+    {
+      "report": "readiness",
+      "pdf_bytes": 362280,
+      "pdf_sha256": "84cbe28588fb2ec93435f7f6bf025abbfe6d4bc6aa2bf2d048e3d38491ccda5c",
+      "pdf_pages": 9,
+      "pdf_page_issues": [],
+      "xlsx_bytes": 314792,
+      "xlsx_sha256": "ab9fb93e9150c0a8f674ef7bd9771b14b57b4c2db9658f0cecf1d19763559ea5",
+      "xlsx_sheets": [
+        "Resumen",
+        "Distribuci\u00f3n",
+        "Trazabilidad",
+        "Quality Gates"
+      ],
+      "reconciliation": 0
+    },
+    {
+      "report": "audit",
+      "pdf_bytes": 360305,
+      "pdf_sha256": "f3bce1904da79533cc48afae092da3de326b11339254cf6a6dc6adb9ed292358",
+      "pdf_pages": 8,
+      "pdf_page_issues": [],
+      "xlsx_bytes": 314578,
+      "xlsx_sha256": "e5959209f3b29dd273157980a920da0279053dcde1cbf3676a275c9db2386c9d",
+      "xlsx_sheets": [
+        "Resumen",
+        "Distribuci\u00f3n",
+        "Auditor\u00eda"
+      ],
+      "reconciliation": 0
+    }
+  ],
+  "filtered_detail_rows": 1,
+  "filtered_summary_preserves_scope": true,
+  "native_office_recalculation": false,
+  "previews_temporary": true
+}

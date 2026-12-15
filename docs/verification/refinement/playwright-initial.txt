@@ -1,0 +1,203 @@
+
+> traceqa@0.1.0 test:e2e
+> PLAYWRIGHT_NO_COPY_PROMPT=1 playwright test
+
+
+Running 40 tests using 1 worker
+
+(node:7977) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/auth-refinement.spec.ts:12:5 › acceso desktop light (16.0s)
+  ✓   2 tests/auth-refinement.spec.ts:12:5 › acceso desktop dark (9.5s)
+  ✓   3 tests/auth-refinement.spec.ts:12:5 › acceso laptop light (21.4s)
+  ✓   4 tests/auth-refinement.spec.ts:12:5 › acceso laptop dark (21.5s)
+  ✓   5 tests/auth-refinement.spec.ts:12:5 › acceso tablet light (40.3s)
+  ✓   6 tests/auth-refinement.spec.ts:12:5 › acceso tablet dark (47.4s)
+  ✓   7 tests/auth-refinement.spec.ts:12:5 › acceso mobile light (7.7s)
+  ✓   8 tests/auth-refinement.spec.ts:12:5 › acceso mobile dark (16.3s)
+  ✓   9 tests/auth-refinement.spec.ts:58:1 › validación y foco del formulario (12.0s)
+  ✓  10 tests/auth-refinement.spec.ts:77:1 › mostrar y ocultar contraseña sin perder el contenido (21.1s)
+  ✓  11 tests/auth-refinement.spec.ts:93:1 › error genérico sin revelar detalles del servidor (16.3s)
+  ✓  12 tests/auth-refinement.spec.ts:116:1 › carga bloquea el envío duplicado (6.2s)
+  ✓  13 tests/auth-refinement.spec.ts:144:1 › apariencia sistema persistente y movimiento reducido (5.2s)
+  ✓  14 tests/auth-refinement.spec.ts:162:1 › acceso completo mediante teclado (5.2s)
+(node:11324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  15 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 390px light (1.9m)
+(node:13337) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  16 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 390px dark (19.8s)
+  ✓  17 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 768px light (10.8s)
+  ✓  18 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 768px dark (13.0s)
+  ✘  19 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1440px light (3.0m)
+(node:15537) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  20 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1440px dark (2.2m)
+(node:16445) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  21 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1920px light (2.7m)
+(node:16924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  22 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1920px dark (2.3m)
+(node:17816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  23 tests/navigation.spec.ts:72:1 › modo sistema responde al dispositivo y persiste (43.1s)
+  ✓  24 tests/traceqa.spec.ts:50:1 › inicio y cierre de sesión (14.7s)
+  ✓  25 tests/traceqa.spec.ts:60:1 › requisito, caso vinculado, ejecución y defecto con persistencia (1.8m)
+  ✓  26 tests/traceqa.spec.ts:158:1 › filtros, detalle y paginación de matriz (7.7s)
+  ✓  27 tests/traceqa.spec.ts:176:1 › quality gates bloquean aprobación sin evidencia suficiente (11.1s)
+  ✓  28 tests/traceqa.spec.ts:208:1 › descarga PDF y Excel (13.5s)
+  ✓  29 tests/traceqa.spec.ts:228:1 › perfil, formato, tema y preferencias persistentes (17.1s)
+  ✓  30 tests/traceqa.spec.ts:244:1 › importación JSON operativa sin conexión externa ficticia (6.5s)
+  ✓  31 tests/traceqa.spec.ts:266:1 › contexto de proyecto se conserva entre módulos (8.7s)
+  ✓  32 tests/traceqa.spec.ts:282:5 › revisión visual 1440px light (8.9s)
+  ✓  33 tests/traceqa.spec.ts:282:5 › revisión visual 1440px dark (9.5s)
+  ✓  34 tests/traceqa.spec.ts:282:5 › revisión visual 1920px light (10.9s)
+  ✓  35 tests/traceqa.spec.ts:282:5 › revisión visual 1920px dark (9.2s)
+  ✓  36 tests/traceqa.spec.ts:282:5 › revisión visual 768px light (21.6s)
+  ✓  37 tests/traceqa.spec.ts:282:5 › revisión visual 768px dark (14.8s)
+  ✓  38 tests/traceqa.spec.ts:282:5 › revisión visual 390px light (11.9s)
+  ✓  39 tests/traceqa.spec.ts:282:5 › revisión visual 390px dark (13.7s)
+  ✓  40 tests/traceqa.spec.ts:310:1 › archivo con confirmación y teclado (8.2s)
+
+
+  1) tests/navigation.spec.ts:34:5 › navegación y accesibilidad 390px light ────────────────────────
+
+    Error: /pruebas
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('.page-heading h1')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - /pruebas locator('.page-heading h1') with timeout 30000ms
+      - waiting for locator('.page-heading h1')
+
+
+      53 |       for (const route of routes) {
+      54 |         await page.goto(route);
+    > 55 |         await expect(page.locator(".page-heading h1"), route).toBeVisible();
+         |                                                               ^
+      56 |         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      57 |         expect(
+      58 |           await page.evaluate(
+        at /Users/jennyfervillizhanay/Desktop/Proyectos - PMO/Proyecto 04/TraceQA/frontend/tests/navigation.spec.ts:55:63
+
+    Error Context: test-results/navigation-navegación-y-accesibilidad-390px-light/error-context.md
+
+  2) tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1440px light ───────────────────────
+
+    Test timeout of 180000ms exceeded.
+
+    Error: /perfil
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('.page-heading h1')
+    Expected: visible
+    Error: element(s) not found
+
+    Call log:
+      - /perfil locator('.page-heading h1') with timeout 30000ms
+      - waiting for locator('.page-heading h1')
+      - Test timeout of 180000ms exceeded.
+
+
+      53 |       for (const route of routes) {
+      54 |         await page.goto(route);
+    > 55 |         await expect(page.locator(".page-heading h1"), route).toBeVisible();
+         |                                                               ^
+      56 |         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      57 |         expect(
+      58 |           await page.evaluate(
+        at /Users/jennyfervillizhanay/Desktop/Proyectos - PMO/Proyecto 04/TraceQA/frontend/tests/navigation.spec.ts:55:63
+
+    Error Context: test-results/navigation-navegación-y-accesibilidad-1440px-light/error-context.md
+
+  3) tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1440px dark ────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.page-heading h1')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.page-heading h1') with timeout 30000ms
+      - waiting for locator('.page-heading h1')
+
+
+      46 |         .getByRole("button", { name: "Iniciar sesión", exact: true })
+      47 |         .click();
+    > 48 |       await expect(page.locator(".page-heading h1")).toBeVisible();
+         |                                                      ^
+      49 |       await page.getByRole("button", { name: "Menú de cuenta" }).click();
+      50 |       await page.getByLabel("Apariencia", { exact: true }).selectOption(theme);
+      51 |       await page.getByRole("button", { name: "Menú de cuenta" }).click();
+        at /Users/jennyfervillizhanay/Desktop/Proyectos - PMO/Proyecto 04/TraceQA/frontend/tests/navigation.spec.ts:48:54
+
+    Error Context: test-results/navigation-navegación-y-accesibilidad-1440px-dark/error-context.md
+
+  4) tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1920px light ───────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.page-heading h1')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.page-heading h1') with timeout 30000ms
+      - waiting for locator('.page-heading h1')
+
+
+      46 |         .getByRole("button", { name: "Iniciar sesión", exact: true })
+      47 |         .click();
+    > 48 |       await expect(page.locator(".page-heading h1")).toBeVisible();
+         |                                                      ^
+      49 |       await page.getByRole("button", { name: "Menú de cuenta" }).click();
+      50 |       await page.getByLabel("Apariencia", { exact: true }).selectOption(theme);
+      51 |       await page.getByRole("button", { name: "Menú de cuenta" }).click();
+        at /Users/jennyfervillizhanay/Desktop/Proyectos - PMO/Proyecto 04/TraceQA/frontend/tests/navigation.spec.ts:48:54
+
+    Error Context: test-results/navigation-navegación-y-accesibilidad-1920px-light/error-context.md
+
+  5) tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1920px dark ────────────────────────
+
+    Error: /pruebas
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('.page-heading h1')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - /pruebas locator('.page-heading h1') with timeout 30000ms
+      - waiting for locator('.page-heading h1')
+
+
+      53 |       await page.setViewportSize({ width, height: width < 600 ? 844 : 1080 });
+      54 |       for (const route of routes) {
+    > 55 |         await page.goto(route);
+         |                                ^
+      56 |         await expect(page.locator(".page-heading h1"), route).toBeVisible();
+      57 |         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      58 |         expect(
+        at /Users/jennyfervillizhanay/Desktop/Proyectos - PMO/Proyecto 04/TraceQA/frontend/tests/navigation.spec.ts:55:63
+
+    Error Context: test-results/navigation-navegación-y-accesibilidad-1920px-dark/error-context.md
+
+  5 failed
+    tests/navigation.spec.ts:34:5 › navegación y accesibilidad 390px light ─────────────────────────
+    tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1440px light ────────────────────────
+    tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1440px dark ─────────────────────────
+    tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1920px light ────────────────────────
+    tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1920px dark ─────────────────────────
+  35 passed (24.5m)

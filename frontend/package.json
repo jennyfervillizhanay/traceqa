@@ -1,0 +1,42 @@
+{
+  "name": "traceqa",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "ng serve --host 127.0.0.1 --port 5194 --proxy-config proxy.json",
+    "build": "ng build",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "lint": "eslint src tests",
+    "format": "prettier --write src tests *.json *.ts",
+    "format:check": "prettier --check src tests *.json *.ts",
+    "test": "ng test --watch=false",
+    "test:e2e": "PLAYWRIGHT_NO_COPY_PROMPT=1 playwright test"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.3",
+    "@angular/compiler": "22.3.3",
+    "@angular/core": "22.3.3",
+    "@angular/forms": "22.3.3",
+    "@angular/platform-browser": "22.3.3",
+    "@angular/router": "22.3.3",
+    "rxjs": "7.8.2",
+    "tslib": "2.8.1",
+    "@fontsource/inter": "latest",
+    "@fontsource/ibm-plex-mono": "latest"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.1",
+    "@angular/cli": "22.3.1",
+    "@angular/compiler-cli": "22.3.3",
+    "typescript": "6.0.3",
+    "@playwright/test": "latest",
+    "@axe-core/playwright": "latest",
+    "vitest": "latest",
+    "jsdom": "latest",
+    "eslint": "latest",
+    "typescript-eslint": "latest",
+    "prettier": "latest",
+    "lucide-static": "latest"
+  },
+  "type": "module"
+}

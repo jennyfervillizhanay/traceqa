@@ -1,0 +1,63 @@
+
+> traceqa@0.1.0 test:e2e
+> PLAYWRIGHT_NO_COPY_PROMPT=1 playwright test tests/session-security.spec.ts
+
+
+Running 5 tests using 1 worker
+
+(node:11115) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/session-security.spec.ts:34:1 › un 401 retira dashboard, datos y paneles; un nuevo acceso no conserva el aviso (1.3s)
+  ✓  2 tests/session-security.spec.ts:53:1 › revocación real del servidor se detecta al volver a la ventana (408ms)
+  ✓  3 tests/session-security.spec.ts:74:1 › cerrar sesión en otra pestaña retira inmediatamente su contenido (675ms)
+  ✓  4 tests/session-security.spec.ts:89:1 › la caducidad informada por el servidor cierra la vista sin interacción (3.3s)
+  ✘  5 tests/session-security.spec.ts:103:1 › una respuesta pendiente después de salir no vuelve a mostrar datos (1.2m)
+
+
+  1) tests/session-security.spec.ts:103:1 › una respuesta pendiente después de salir no vuelve a mostrar datos 
+
+    Test was interrupted.
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for getByRole('button', { name: 'Cerrar sesión', exact: true })
+        - locator resolved to <button>Cerrar sesión</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <aside aria-label="Avisos" class="notifications">…</aside> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <aside aria-label="Avisos" class="notifications">…</aside> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        133 × waiting for element to be visible, enabled and stable
+            - element is visible, enabled and stable
+            - scrolling into view if needed
+            - done scrolling
+            - <aside aria-label="Avisos" class="notifications">…</aside> intercepts pointer events
+          - retrying click action
+            - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      126 |   await page.getByRole("button", { name: "Menú de cuenta" }).click();
+      127 |   await page
+    > 128 |     .getByRole("button", { name: "Cerrar sesión", exact: true })
+          |      ^
+      129 |     .click();
+      130 |   await signedOut(page);
+      131 |   release();
+        at /Users/jennyfervillizhanay/Desktop/Proyectos - PMO/Proyecto 04/TraceQA/frontend/tests/session-security.spec.ts:128:6
+
+    Error Context: test-results/session-security-una-respu-64d4b-r-no-vuelve-a-mostrar-datos/error-context.md
+
+  1 interrupted
+    tests/session-security.spec.ts:103:1 › una respuesta pendiente después de salir no vuelve a mostrar datos 
+  4 passed (1.3m)

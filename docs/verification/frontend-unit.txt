@@ -1,0 +1,17 @@
+
+> traceqa@0.1.0 test
+> ng test --watch=false
+
+❯ Building...
+✔ Building...
+Application bundle generation complete. [0.813 seconds] - 2026-12-11T12:56:30.632Z
+
+
+ RUN  v5.1.2 /Users/jennyfervillizhanay/Desktop/Proyectos - PMO/Proyecto 04/TraceQA/frontend
+
+
+ Test Files  3 passed (3)
+      Tests  10 passed (10)
+   Start at  13:56:30
+   Duration  1.04s (environment 70%, setup 21%, transform 3%, tests 3%, import 2%, worker 1%)
+

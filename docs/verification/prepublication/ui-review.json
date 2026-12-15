@@ -1,0 +1,51 @@
+{
+  "temporaryOnly": true,
+  "results": [
+    {
+      "viewport": "desktop",
+      "theme": "light",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "desktop",
+      "theme": "dark",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "laptop",
+      "theme": "light",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "laptop",
+      "theme": "dark",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "tablet",
+      "theme": "light",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "tablet",
+      "theme": "dark",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "mobile",
+      "theme": "light",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": "mobile",
+      "theme": "dark",
+      "horizontalOverflow": false
+    }
+  ],
+  "unhandledJavascriptErrors": [],
+  "capturesNotForPublication": true,
+  "personally_inspected": true,
+  "audit_dark_additional_review": true,
+  "final_laptop_light_review": true,
+  "temporary_previews_removed": true
+}

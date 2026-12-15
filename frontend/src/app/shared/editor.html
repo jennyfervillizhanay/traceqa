@@ -1,0 +1,101 @@
+<dialog
+  #dialog
+  class="record-dialog"
+  aria-labelledby="editor-title"
+  (cancel)="busy()?$event.preventDefault():null"
+>
+  <form [formGroup]="form()" (ngSubmit)="submit()">
+    <header class="dialog-header">
+      <div>
+        <p class="eyebrow">TRACEQA</p>
+        <h2 id="editor-title">{{title()}}</h2>
+      </div>
+      <button
+        type="button"
+        class="icon-button"
+        aria-label="Cerrar formulario"
+        [disabled]="busy()"
+        (click)="close()"
+      >
+        <t-icon name="x" />
+      </button>
+    </header>
+    <div class="form-grid">
+      @for(field of fields();track field.key){
+      <div
+        class="form-field"
+        [class.full-width]="field.type==='textarea'||field.multiple"
+      >
+        <label [for]="'field-'+field.key"
+          >{{field.label}}{{field.required?' *':''}}</label
+        >
+        @if(field.type==='textarea'){
+        <textarea
+          [id]="'field-'+field.key"
+          [formControlName]="field.key"
+          rows="3"
+          maxlength="10000"
+        ></textarea>
+        }@else if(field.type==='select'){ @if(field.multiple){
+        <select
+          multiple
+          [id]="'field-'+field.key"
+          [formControlName]="field.key"
+        >
+          @for(option of relations()[field.relation||'']||[];track option.id){
+          <option [ngValue]="option.id">
+            {{option.reference||('#'+option.id)}} · {{option.title}}
+          </option>
+          }</select
+        ><small class="muted">Selección múltiple con Ctrl o ⌘.</small>
+        }@else{
+        <select [id]="'field-'+field.key" [formControlName]="field.key">
+          @if(field.relation){
+          <option [ngValue]="null">Seleccionar…</option>
+          @for(option of relations()[field.relation]||[];track option.id){
+          <option [ngValue]="option.id">
+            {{option.reference||('#'+option.id)}} · {{option.title}}
+          </option>
+          } }@else{ @for(option of field.options;track option){
+          <option [ngValue]="option">
+            {{field.key==='role'?(roleLabels[option]||option):option}}
+          </option>
+          } }
+        </select>
+        } }@else if(field.type==='checkbox'){
+        <input
+          type="checkbox"
+          [id]="'field-'+field.key"
+          [formControlName]="field.key"
+        />
+        }@else{
+        <input
+          [id]="'field-'+field.key"
+          [type]="field.type||'text'"
+          [formControlName]="field.key"
+          [attr.maxlength]="field.type==='number'||field.type==='date'?null:field.key==='title'?200:field.type==='password'?128:100"
+          [attr.min]="field.type==='number'?0:null"
+          [attr.max]="field.key==='progress'?100:null"
+          [attr.autocomplete]="field.type==='password'?'new-password':null"
+        />
+        }
+        @if(form().get(field.key)?.invalid&&form().get(field.key)?.touched){<span
+          class="field-error"
+          >Completa este campo con un valor válido.</span
+        >}
+      </div>
+      }
+    </div>
+    @if(error()){
+    <p role="alert" class="error-inline">{{error()}}</p>
+    }
+    <footer class="dialog-footer">
+      <span class="muted">* Campos obligatorios</span
+      ><button type="button" [disabled]="busy()" (click)="close()">
+        Cancelar</button
+      ><button type="submit" class="primary" [disabled]="busy()">
+        {{busy()?'Guardando…':'Guardar'}}
+      </button>
+    </footer>
+  </form>
+</dialog>

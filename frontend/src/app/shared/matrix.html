@@ -1,0 +1,233 @@
+<div class="matrix-layout" [class.expanded]="!compact()">
+  <section class="panel matrix-panel">
+    <header class="panel-heading accented">
+      <div>
+        <h2>Matriz de trazabilidad y cobertura</h2>
+        <p>
+          Relación entre requisitos, casos de prueba, ejecuciones y resultados.
+        </p>
+      </div>
+      <t-icon name="info" />
+    </header>
+    <div class="filters">
+      <label class="search"
+        ><t-icon name="search" /><input
+          aria-label="Buscar requisito"
+          placeholder="Buscar requisito (ID o resumen)…"
+          [ngModel]="search()"
+          (ngModelChange)="search.set($event);filters()" /></label
+      ><select
+        aria-label="Área"
+        [ngModel]="area()"
+        (ngModelChange)="area.set($event);filters()"
+      >
+        <option value="">Área: Todas</option>
+        @for(a of areas();track a){
+        <option [value]="a">{{a}}</option>
+        }</select
+      ><select
+        aria-label="Cobertura"
+        [ngModel]="coverage()"
+        (ngModelChange)="coverage.set($event);filters()"
+      >
+        <option value="">Cobertura: Todas</option>
+        <option value="covered">Cubierto</option>
+        <option value="missing">Sin cobertura</option></select
+      ><select
+        aria-label="Estado del requisito"
+        [ngModel]="state()"
+        (ngModelChange)="state.set($event);filters()"
+      >
+        <option value="">Estado: Todos</option>
+        <option>Aprobado</option>
+        <option>Borrador</option>
+        <option>En revisión</option>
+        <option>Rechazado</option>
+      </select>
+    </div>
+    <div
+      class="table-scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Tabla con desplazamiento"
+    >
+      <table>
+        <caption class="sr-only">
+          Cobertura por requisito
+        </caption>
+        <thead>
+          <tr>
+            <th
+              [attr.aria-sort]="sort()==='id'?(descending()?'descending':'ascending'):'none'"
+            >
+              <button (click)="toggleSort('id')">Req.</button>
+            </th>
+            <th
+              [attr.aria-sort]="sort()==='title'?(descending()?'descending':'ascending'):'none'"
+            >
+              <button (click)="toggleSort('title')">Descripción</button>
+            </th>
+            <th>Área</th>
+            <th>Cobertura</th>
+            <th class="numeric">Casos</th>
+            <th class="numeric">Ejecuciones</th>
+            <th>Resultado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(row of visible();track row.id){
+          <tr [class.selected]="selected()?.id===row.id">
+            <td>
+              <button class="reference text-button" (click)="select(row)">
+                {{row.reference}}
+              </button>
+            </td>
+            <td>{{row.title}}</td>
+            <td>{{row.area}}</td>
+            <td><t-badge [text]="row.covered?'Cubierto':'Sin cobertura'" /></td>
+            <td class="numeric">{{row.test_count}}</td>
+            <td class="numeric">{{row.execution_count}}</td>
+            <td class="nowrap">
+              <span [class]="row.approval===100?'positive':'warning-text'"
+                >{{row.execution_count?row.passed+'/'+row.execution_count+'
+                ('+row.approval+' %)':'Sin ejecución'}}</span
+              >
+            </td>
+          </tr>
+          }@empty{
+          <tr>
+            <td colspan="7" class="empty">
+              No hay requisitos que coincidan con los filtros.
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination">
+      <span
+        >{{rows().length?((page()-1)*(compact()?5:15)+1):0}}–{{rangeEnd()}} de
+        {{rows().length}} requisitos</span
+      >
+      <div>
+        <button
+          class="icon-button"
+          aria-label="Página anterior de requisitos"
+          [disabled]="page()===1"
+          (click)="page.set(page()-1)"
+        >
+          <t-icon name="chevron-left" /></button
+        ><span class="page-number">{{page()}}</span
+        ><span class="muted">de {{pages()}}</span
+        ><button
+          class="icon-button"
+          aria-label="Página siguiente de requisitos"
+          [disabled]="page()>=pages()"
+          (click)="page.set(page()+1)"
+        >
+          <t-icon name="chevron-right" />
+        </button>
+      </div>
+    </div>
+  </section>
+  @if(selected();as row){
+  <aside class="panel requirement-detail">
+    <div class="detail-heading">
+      <div>
+        <h2>{{row.reference}}</h2>
+        <t-badge [text]="row.covered?'Cubierto':'Sin cobertura'" />
+      </div>
+      <button
+        class="icon-button"
+        aria-label="Cerrar detalle del requisito"
+        (click)="selected.set(null)"
+      >
+        <t-icon name="x" />
+      </button>
+    </div>
+    <h3>{{row.title}}</h3>
+    <div class="tabs" role="tablist" aria-label="Detalle del requisito">
+      @for(t of
+      ['Detalle','Trazabilidad','Ejecuciones','Defectos','Historial'];track
+      t){<button
+        role="tab"
+        [attr.aria-selected]="tab()===t"
+        [class.active]="tab()===t"
+        (click)="tab.set(t)"
+      >
+        {{t}}</button
+      >}
+    </div>
+    <div class="tab-content" role="tabpanel" [attr.aria-label]="tab()">
+      @if(tab()==='Detalle'){
+      <dl class="detail-list">
+        <div>
+          <dt>Área</dt>
+          <dd>{{row.area}}</dd>
+        </div>
+        <div>
+          <dt>Prioridad</dt>
+          <dd>{{row.priority}}</dd>
+        </div>
+        <div>
+          <dt>Estado</dt>
+          <dd><t-badge [text]="row.status" /></dd>
+        </div>
+        <div>
+          <dt>Descripción</dt>
+          <dd>{{detail()?.['description']}}</dd>
+        </div>
+        <div>
+          <dt>Criterios de aceptación</dt>
+          <dd>
+            <ul class="criteria">
+              @for(c of criteria();track c){
+              <li><t-icon name="check" />{{c}}</li>
+              }@empty{
+              <li>Sin criterios registrados.</li>
+              }
+            </ul>
+          </dd>
+        </div>
+      </dl>
+      } @else if(tab()==='Trazabilidad'){
+      <p class="muted">
+        Impacto del cambio: {{row.test_count}} casos relacionados y release
+        REL-{{row.release_id}}.
+      </p>
+      <div class="relation-chips">
+        @for(id of row.test_ids;track id){<span class="reference"
+          >TC-{{id}}</span
+        >}
+      </div>
+      } @else if(tab()==='Ejecuciones'){
+      <p>{{row.execution_count}} casos ejecutados. {{row.passed}} aprobados.</p>
+      <div class="relation-chips">
+        @for(id of row.execution_ids;track id){<span class="reference"
+          >EXE-{{id}}</span
+        >}
+      </div>
+      } @else if(tab()==='Defectos'){
+      <div class="relation-chips">
+        @for(id of row.defect_ids;track id){<span class="reference"
+          >DEF-{{id}}</span
+        >}@empty{
+        <p class="muted">No hay defectos asociados.</p>
+        }
+      </div>
+      } @else{
+      <ul class="activity-list">
+        @for(h of history();track h.id){
+        <li>
+          <strong>{{h['action']}}</strong
+          ><span>{{h['user']}} · {{h['timestamp']|localDate:true}}</span>
+        </li>
+        }@empty{
+        <li>Sin modificaciones posteriores a la carga inicial.</li>
+        }
+      </ul>
+      }
+    </div>
+  </aside>
+  }
+</div>

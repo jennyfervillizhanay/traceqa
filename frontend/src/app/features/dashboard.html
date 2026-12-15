@@ -1,0 +1,256 @@
+@if(api.snapshot();as s){
+<section class="page-heading">
+  <div class="accented">
+    <h1>Control de calidad del software</h1>
+    <p>Trazabilidad, ejecución de pruebas y preparación de entregas.</p>
+  </div>
+  <div class="delivery-meta">
+    <span class="badge neutral"
+      >{{release()?.['status']||'Visión del proyecto'}}</span
+    >@if(release()?.['target_date']){
+    <div class="date-meta">
+      <t-icon name="calendar-days" />
+      <div>
+        <small>Entrega estimada</small
+        ><strong>{{release()!['target_date']|localDate}}</strong>
+      </div>
+    </div>
+    }
+  </div>
+</section>
+<section class="metrics" aria-label="Indicadores de calidad">
+  <article class="metric">
+    <span class="metric-icon purple"><t-icon name="file-text" /></span>
+    <div>
+      <h2>Requisitos</h2>
+      <strong
+        >{{s.metrics['covered']}} / {{s.metrics['requirements']}}
+        <small>({{s.metrics['coverage']}} %)</small></strong
+      ><progress
+        [value]="s.metrics['covered']"
+        [max]="s.metrics['requirements']||1"
+        aria-label="Cobertura de requisitos"
+      ></progress>
+    </div>
+  </article>
+  <article class="metric">
+    <span class="metric-icon blue"><t-icon name="flask-conical" /></span>
+    <div>
+      <h2>Pruebas planificadas</h2>
+      <strong>{{s.metrics['planned']}}</strong
+      ><small>Casos en el alcance</small>
+    </div>
+  </article>
+  <article class="metric">
+    <span class="metric-icon teal"><t-icon name="play" /></span>
+    <div>
+      <h2>Ejecutadas</h2>
+      <strong
+        >{{s.metrics['executed']}}
+        <small>({{s.metrics['progress']}} %)</small></strong
+      ><small>Sobre casos planificados</small>
+    </div>
+  </article>
+  <article class="metric">
+    <span class="metric-icon green"><t-icon name="check" /></span>
+    <div>
+      <h2>Aprobadas</h2>
+      <strong class="positive"
+        >{{s.metrics['passed']}}
+        <small
+          >({{(s.metrics['executed']?s.metrics['passed']/s.metrics['executed']*100:0)|number:'1.0-1'}}
+          %)</small
+        ></strong
+      ><small>Sobre pruebas ejecutadas</small>
+    </div>
+  </article>
+  <article class="metric">
+    <span class="metric-icon red"><t-icon name="bug" /></span>
+    <div>
+      <h2>Defectos abiertos</h2>
+      <strong class="negative"
+        >{{s.metrics['open_defects']}}
+        <small>({{s.metrics['critical']}} críticos)</small></strong
+      ><small>Pendientes de cierre</small>
+    </div>
+  </article>
+</section>
+<t-matrix [compact]="true" />
+<div class="dashboard-bottom">
+  <section class="panel">
+    <header class="panel-heading">
+      <h2><t-icon name="clipboard-check" />Ejecución de pruebas</h2>
+      <t-icon name="info" />
+    </header>
+    <div class="execution-content">
+      <div
+        class="donut"
+        [style.background]="donut()"
+        role="img"
+        [attr.aria-label]="distributionDescription()"
+      >
+        <div>
+          <strong>{{s.metrics['planned']}}</strong><span>Planificadas</span>
+        </div>
+      </div>
+      <dl class="legend">
+        @for(item of
+        [['Aprobada','Aprobadas','success'],['Fallida','Fallidas','danger'],['Pendiente','Pendientes','pending']];track
+        item[0]){
+        <div>
+          <dt><i [class]="item[2]"></i>{{item[1]}}</dt>
+          <dd>
+            {{s.distribution[item[0]]}}
+            <small
+              >({{(s.metrics['planned']?s.distribution[item[0]]/s.metrics['planned']*100:0)|number:'1.0-1'}}
+              %)</small
+            >
+          </dd>
+        </div>
+        }@if(otherStates()){
+        <div>
+          <dt>Otros estados</dt>
+          <dd>{{otherStates()}}</dd>
+        </div>
+        }
+      </dl>
+    </div>
+    <p class="footnote">
+      Distribución: porcentajes sobre casos planificados. Los Quality Gates
+      calculan la aprobación sobre aprobadas + fallidas.
+    </p>
+    <div class="progress-caption">
+      <span>Progreso de ejecución</span
+      ><strong>{{s.metrics['progress']}} %</strong>
+    </div>
+    <progress
+      [value]="s.metrics['executed']"
+      [max]="s.metrics['planned']||1"
+      aria-label="Progreso de ejecución"
+    ></progress>
+  </section>
+  <section class="panel">
+    <header class="panel-heading">
+      <h2><t-icon name="shield-check" />Quality Gates</h2>
+      <a routerLink="/quality-gates" aria-label="Ver criterios de salida"
+        ><t-icon name="sliders-horizontal"
+      /></a>
+    </header>
+    <div class="gate-banner" [class.ready]="s.ready">
+      <t-icon [name]="s.ready?'shield-check':'triangle-alert'" />
+      <div>
+        <strong>{{s.ready?'Criterios cumplidos':'Entrega bloqueada'}}</strong
+        ><span
+          >{{passedGates()}} de {{s.gates.length}} criterios de salida
+          cumplidos.</span
+        >
+      </div>
+    </div>
+    <ul class="gate-list">
+      @for(g of s.gates;track g.key){
+      <li>
+        <span
+          ><span [class]="g.passed?'positive':'negative'"
+            >{{g.passed?'✓':'×'}}</span
+          >
+          {{g.label}} {{g.operator}} {{g.expected}}{{g.unit}}</span
+        ><strong [class]="g.passed?'positive':'negative'"
+          >{{g.passed?'Cumple':'No cumple'}}</strong
+        >
+      </li>
+      }
+    </ul>
+  </section>
+  <section class="panel">
+    <header class="panel-heading">
+      <h2><t-icon name="bug" />Defectos prioritarios</h2>
+      <a routerLink="/defectos">Ver todos</a>
+    </header>
+    <div
+      class="table-scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Tabla con desplazamiento"
+    >
+      <table class="compact-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Descripción</th>
+            <th>Severidad</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(d of s.priorities.slice(0,3);track d.id){
+          <tr>
+            <td>
+              <a class="reference" routerLink="/defectos">DEF-{{d.id}}</a>
+            </td>
+            <td>{{d.title}}</td>
+            <td><t-badge [text]="d['severity']" /></td>
+            <td><t-badge [text]="d['status']" /></td>
+          </tr>
+          }@empty{
+          <tr>
+            <td colspan="4" class="empty">Sin defectos abiertos.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="panel release-card">
+    <header class="panel-heading">
+      <h2><t-icon name="layers" />Estado de la entrega</h2>
+    </header>
+    <h3>{{release()?.title||'Todas las releases'}}</h3>
+    <ol class="release-stages">
+      @for(stage of stages().slice(0,4);track stage.id){
+      <li
+        [class.done]="stage['progress']===100"
+        [class.current]="stage['progress']>0 && stage['progress']<100"
+      >
+        <span>{{stage['progress']===100?'✓':''}}</span>{{stage.title}}
+      </li>
+      }@empty{
+      <li>Sin actividades planificadas</li>
+      }
+    </ol>
+    <p>
+      <t-icon name="calendar-days" />Entrega estimada:
+      <strong>{{release()?.['target_date']|localDate}}</strong>
+    </p>
+    <a class="button outline" routerLink="/releases">Ver plan de entrega</a>
+  </section>
+</div>
+<section class="panel recent-activity">
+  <header class="panel-heading">
+    <h2><t-icon name="history" />Actividad reciente</h2>
+    <a routerLink="/auditoria">Ver auditoría</a>
+  </header>
+  <ul class="activity-list">
+    @for(a of activity();track a.id){
+    <li>
+      <span class="activity-mark"><t-icon name="check" /></span>
+      <div>
+        <strong>{{a['action']}}</strong
+        ><span>{{a['entity']}} · {{a['user']}}</span>
+      </div>
+      <time>{{a['timestamp']|localDate:true}}</time>
+    </li>
+    }@empty{
+    <li>No hay actividad registrada.</li>
+    }
+  </ul>
+</section>
+}@else{
+<section class="panel empty">
+  <h1>Tu espacio de calidad</h1>
+  <p>
+    Crea un proyecto y una release para empezar a registrar requisitos y
+    pruebas.
+  </p>
+  <a class="button primary" routerLink="/proyectos">Gestionar proyectos</a>
+</section>
+}

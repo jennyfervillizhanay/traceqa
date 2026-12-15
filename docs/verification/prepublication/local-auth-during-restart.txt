@@ -1,0 +1,32 @@
+
+> traceqa@0.1.0 test:e2e
+> PLAYWRIGHT_NO_COPY_PROMPT=1 playwright test tests/auth-refinement.spec.ts --grep sesión local: rechazo
+
+
+Running 1 test using 1 worker
+
+(node:70240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/auth-refinement.spec.ts:194:1 › sesión local: rechazo, acceso, persistencia y cierre (327ms)
+
+
+  1) tests/auth-refinement.spec.ts:194:1 › sesión local: rechazo, acceso, persistencia y cierre ────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:5194/
+    Call log:
+      - navigating to "http://localhost:5194/", waiting until "load"
+
+
+      198 |   const errors: string[] = [];
+      199 |   page.on("pageerror", (e) => errors.push(e.message));
+    > 200 |   await page.goto("/");
+          |              ^
+      201 |   await page
+      202 |     .getByLabel("Correo electrónico", { exact: true })
+      203 |     .fill(credentials["Correo"]);
+        at /Users/jennyfervillizhanay/Desktop/Proyectos - PMO/Proyecto 04/TraceQA/frontend/tests/auth-refinement.spec.ts:200:14
+
+    Error Context: test-results/auth-refinement-sesión-loc-9035d-cceso-persistencia-y-cierre/error-context.md
+
+  1 failed
+    tests/auth-refinement.spec.ts:194:1 › sesión local: rechazo, acceso, persistencia y cierre ─────

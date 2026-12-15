@@ -1,0 +1,13 @@
+
+> traceqa@0.1.0 test:e2e
+> PLAYWRIGHT_NO_COPY_PROMPT=1 playwright test tests/auth-refinement.spec.ts --grep sesión local|autocompletado sin eventos
+
+
+Running 2 tests using 1 worker
+
+(node:30940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/auth-refinement.spec.ts:193:1 › sesión local: rechazo, acceso, persistencia y cierre (3.0s)
+  ✓  2 tests/auth-refinement.spec.ts:252:1 › autocompletado sin eventos permite iniciar sesión (502ms)
+
+  2 passed (4.8s)

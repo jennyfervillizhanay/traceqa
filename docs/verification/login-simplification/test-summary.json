@@ -1,0 +1,33 @@
+{
+  "angular_unit_passed": 16,
+  "playwright_isolated_passed": 40,
+  "playwright_local_passed": 2,
+  "login_sizes": [
+    [
+      1920,
+      1080
+    ],
+    [
+      1366,
+      900
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "stored_theme_preferences_verified": [
+    "light",
+    "dark"
+  ],
+  "login_color_scheme": "light",
+  "navigation_route_theme_width_combinations": 136,
+  "auth_success_rejection_reload_new_tab_logout_verified": true,
+  "autofill_without_input_events_verified": true,
+  "backend_source_changed": false,
+  "password_rotation_required": false
+}

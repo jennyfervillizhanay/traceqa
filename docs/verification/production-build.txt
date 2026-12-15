@@ -1,0 +1,30 @@
+
+> traceqa@0.1.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-BPG7PVXV.js    | main          | 350.03 kB |                90.93 kB
+styles-OC2N7AT4.css | styles        |  37.01 kB |                 7.09 kB
+
+                    | Initial total | 387.04 kB |                98.02 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-v6RMVr6q.js   | records       |  25.86 kB |                 7.48 kB
+chunk-BcIB1OZg.js   | settings      |  14.06 kB |                 4.16 kB
+chunk-CJi781wk.js   | -             |  10.43 kB |                 3.34 kB
+chunk-sRoM91nA.js   | dashboard     |  10.07 kB |                 3.39 kB
+chunk-C6XT3q_3.js   | -             |   5.99 kB |                 2.14 kB
+chunk-CQMKTRkw.js   | gates         |   4.92 kB |                 2.02 kB
+chunk-2x4OQKAI.js   | traceability  |   4.47 kB |                 1.70 kB
+chunk-A-y-kdu1.js   | reports       |   3.81 kB |                 1.59 kB
+chunk-HgauQlE_.js   | audit         |   3.48 kB |                 1.47 kB
+chunk-Zsdo05bO.js   | integrations  |   3.33 kB |                 1.56 kB
+chunk-EsPwByPc.js   | -             | 772 bytes |               772 bytes
+chunk-DrIGF3ub.js   | -             | 636 bytes |               636 bytes
+
+Application bundle generation complete. [1.859 seconds] - 2026-12-11T12:59:07.987Z
+
+Output location: /Users/jennyfervillizhanay/Desktop/Proyectos - PMO/Proyecto 04/TraceQA/frontend/dist/traceqa
+

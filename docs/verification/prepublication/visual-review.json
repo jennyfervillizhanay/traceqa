@@ -1,0 +1,29 @@
+{
+  "pdf_all_pages_contact_sheets_reviewed": 8,
+  "executive_first_page_reviewed": true,
+  "updated_audit_reviewed": true,
+  "ui_eight_viewport_theme_combinations_reviewed": true,
+  "additional_final_laptop_light_reviewed": true,
+  "temporary_previews_removed": [
+    ".local-review/tmp/pdfs/traceability-pages.png",
+    ".local-review/tmp/pdfs/gates-pages.png",
+    ".local-review/tmp/pdfs/audit-pages.png",
+    ".local-review/tmp/pdfs/defects-pages.png",
+    ".local-review/tmp/pdfs/executive-first.png",
+    ".local-review/tmp/pdfs/executive-pages.png",
+    ".local-review/tmp/pdfs/execution-pages.png",
+    ".local-review/tmp/pdfs/readiness-pages.png",
+    ".local-review/tmp/pdfs/coverage-pages.png",
+    ".local-review/tmp/ui-review/audit-dark.png",
+    ".local-review/tmp/ui-review/laptop-dark.png",
+    ".local-review/tmp/ui-review/tablet-light.png",
+    ".local-review/tmp/ui-review/mobile-light.png",
+    ".local-review/tmp/ui-review/laptop-light.png",
+    ".local-review/tmp/ui-review/mobile-dark.png",
+    ".local-review/tmp/ui-review/desktop-light.png",
+    ".local-review/tmp/ui-review/laptop-light-final.png",
+    ".local-review/tmp/ui-review/tablet-dark.png",
+    ".local-review/tmp/ui-review/desktop-dark.png"
+  ],
+  "definitive_captures_generated": false
+}

@@ -1,0 +1,31 @@
+{
+  "date": "11/12/2026",
+  "timezone": "Europe/Madrid",
+  "backend_sqlite": 54,
+  "backend_postgresql": 54,
+  "frontend_unit": 10,
+  "playwright": 26,
+  "route_theme_viewport_checks": 136,
+  "routes": 17,
+  "widths": [
+    390,
+    768,
+    1440,
+    1920
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "system_theme": true,
+  "unhandled_browser_exceptions": 0,
+  "database": "PostgreSQL 17",
+  "migration": "0001",
+  "urls": {
+    "web": "http://localhost:5194",
+    "api": "http://localhost:8094/api/health",
+    "docs": "http://localhost:8094/api/docs"
+  },
+  "publication": false,
+  "native_office_verified": false
+}

@@ -1,0 +1,59 @@
+{
+  "vectors": [
+    {
+      "file": "favicon.svg",
+      "svg_bytes": 668,
+      "raster_embedded": false,
+      "transparent_png": true
+    },
+    {
+      "file": "isotype-dark.svg",
+      "svg_bytes": 668,
+      "raster_embedded": false,
+      "transparent_png": true
+    },
+    {
+      "file": "isotype-light.svg",
+      "svg_bytes": 668,
+      "raster_embedded": false,
+      "transparent_png": true
+    },
+    {
+      "file": "isotype-monochrome.svg",
+      "svg_bytes": 577,
+      "raster_embedded": false,
+      "transparent_png": true
+    },
+    {
+      "file": "traceqa-dark.svg",
+      "svg_bytes": 15652,
+      "raster_embedded": false,
+      "transparent_png": true
+    },
+    {
+      "file": "traceqa-light.svg",
+      "svg_bytes": 15652,
+      "raster_embedded": false,
+      "transparent_png": true
+    },
+    {
+      "file": "traceqa-monochrome-dark.svg",
+      "svg_bytes": 15561,
+      "raster_embedded": false,
+      "transparent_png": true
+    },
+    {
+      "file": "traceqa-monochrome.svg",
+      "svg_bytes": 15561,
+      "raster_embedded": false,
+      "transparent_png": true
+    },
+    {
+      "file": "traceqa-signin.svg",
+      "svg_bytes": 3964,
+      "raster_embedded": false,
+      "transparent_png": true
+    }
+  ],
+  "all_passed": true
+}

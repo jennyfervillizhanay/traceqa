@@ -1,0 +1,247 @@
+<section class="page-heading">
+  <div class="accented">
+    <h1>Perfil y configuración</h1>
+    <p>Tu cuenta, tus preferencias y las reglas de tu espacio de calidad.</p>
+  </div>
+</section>
+<div class="settings-layout">
+  <nav aria-label="Categorías de configuración" class="settings-nav">
+    @for(category of categories;track category){<button
+      [class.active]="tab()===category"
+      (click)="tab.set(category)"
+    >
+      {{category}}</button
+    >}
+  </nav>
+  <section class="panel settings-panel">
+    @if(tab()==='Perfil'){
+    <div class="profile-heading">
+      <span class="avatar large">{{user.name[0]}}{{user.surname[0]||'A'}}</span>
+      <div>
+        <h2>{{user.name}} {{user.surname}}</h2>
+        <p>{{user.email}}</p>
+        <t-badge [text]="roleLabels[user.role]" />
+      </div>
+    </div>
+    <form class="form-grid" (ngSubmit)="save()">
+      <label
+        >Nombre<input
+          name="name"
+          [(ngModel)]="user.name"
+          required
+          maxlength="100" /></label
+      ><label
+        >Apellidos<input
+          name="surname"
+          [(ngModel)]="user.surname"
+          maxlength="100" /></label
+      ><label class="full-width"
+        >Correo electrónico<input
+          name="email"
+          type="email"
+          [(ngModel)]="user.email"
+          required
+      /></label>
+      <div class="full-width">
+        <button class="primary" [disabled]="busy()">Guardar perfil</button>
+      </div>
+    </form>
+    } @else if(tab()==='General'){
+    <h2>Preferencias generales</h2>
+    <form class="form-grid" (ngSubmit)="save()">
+      <label
+        >Idioma<select name="language" [(ngModel)]="preferences.language">
+          <option value="es-ES">Español (España)</option>
+        </select></label
+      ><label
+        >Zona horaria<select name="timezone" [(ngModel)]="preferences.timezone">
+          <option>Europe/Madrid</option>
+          <option>UTC</option>
+          <option>America/Guayaquil</option>
+        </select></label
+      ><label
+        >Formato de fecha<select
+          name="date_format"
+          [(ngModel)]="preferences.date_format"
+        >
+          <option>DD/MM/YYYY</option>
+          <option>YYYY-MM-DD</option>
+        </select></label
+      >
+      <div class="full-width">
+        <button class="primary" [disabled]="busy()">
+          Guardar preferencias
+        </button>
+      </div>
+    </form>
+    <p class="muted">
+      La zona horaria y el formato se aplican a los registros de actividad de tu
+      cuenta. Los informes mantienen fecha española y Europe/Madrid para
+      compartir un criterio común.
+    </p>
+    } @else if(tab()==='Apariencia'){
+    <h2>Apariencia</h2>
+    <p>
+      El modo Sistema sigue los cambios de apariencia del dispositivo. La
+      selección se guarda en tu cuenta y en este navegador.
+    </p>
+    <div class="theme-options">
+      @for(mode of
+      [['light','Claro'],['dark','Oscuro'],['system','Sistema']];track
+      mode[0]){<label [class.active]="preferences.theme===mode[0]"
+        ><span class="theme-preview" [class.dark-preview]="mode[0]==='dark'"
+          ><i></i><i></i><i></i></span
+        ><input
+          type="radio"
+          name="theme"
+          [value]="mode[0]"
+          [(ngModel)]="preferences.theme"
+          (ngModelChange)="setTheme()"
+        />{{mode[1]}}</label
+      >}
+    </div>
+    } @else if(tab()==='Usuarios y permisos'){
+    <div class="section-title">
+      <h2>Usuarios y permisos</h2>
+      @if(api.user()?.role==='admin'){<button
+        class="primary"
+        (click)="editor().open()"
+      >
+        Crear usuario</button
+      >}
+    </div>
+    <p>
+      Administración gestiona proyectos y usuarios. Analista modifica datos de
+      los proyectos asignados. Consulta accede a datos e informes sin
+      modificarlos.
+    </p>
+    @if(api.user()?.role==='admin'){
+    <div
+      class="table-scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Tabla con desplazamiento"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Rol</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for(u of users();track u.id){
+          <tr>
+            <td>{{u.name}}</td>
+            <td>{{u.email}}</td>
+            <td>{{roleLabels[u.role]||u.role}}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    }@else{
+    <p class="muted">
+      La gestión de usuarios requiere permisos de administración.
+    </p>
+    }} @else if(tab()==='Proyectos'){
+    <h2>Proyectos del espacio</h2>
+    <p>
+      El contexto elegido en la barra superior se mantiene al navegar. Crea y
+      edita responsables, fechas y versiones desde el módulo de proyectos.
+    </p>
+    <a class="button primary" routerLink="/proyectos">Gestionar proyectos</a>}
+    @else if(tab()==='Quality Gates'){
+    <h2>Criterios de salida</h2>
+    <p>
+      Configura cobertura, aprobación, defectos críticos, trazabilidad y
+      finalización de pruebas obligatorias por proyecto o release.
+    </p>
+    <a class="button primary" routerLink="/quality-gates"
+      >Configurar Quality Gates</a
+    >} @else if(tab()==='Notificaciones'){
+    <h2>Notificaciones</h2>
+    <p>
+      Los avisos se generan con las operaciones de tus proyectos y se consultan
+      desde la campana de la barra superior.
+    </p>
+    <form (ngSubmit)="save()">
+      <label class="checkbox-label"
+        ><input
+          type="checkbox"
+          name="notifications"
+          [(ngModel)]="preferences.notifications"
+        />Recibir nuevos avisos dentro de TraceQA</label
+      >
+      <p class="muted">No hay envío de correo electrónico configurado.</p>
+      <button class="primary" [disabled]="busy()">
+        Guardar notificaciones
+      </button>
+    </form>
+    } @else if(tab()==='Integraciones'){
+    <h2>Integraciones</h2>
+    <p>
+      Importación de archivos JUnit XML y JSON disponible. Ningún proveedor
+      externo conectado.
+    </p>
+    <a class="button primary" routerLink="/integraciones"
+      >Gestionar importaciones</a
+    >} @else if(tab()==='Seguridad'){
+    <h2>Seguridad de la cuenta</h2>
+    <form class="form-grid" (ngSubmit)="changePassword()">
+      <label
+        >Contraseña actual<input
+          type="password"
+          name="current_password"
+          [(ngModel)]="currentPassword"
+          autocomplete="current-password"
+          required
+          maxlength="128" /></label
+      ><label
+        >Nueva contraseña<input
+          type="password"
+          name="new_password"
+          [(ngModel)]="newPassword"
+          autocomplete="new-password"
+          required
+          minlength="12"
+          maxlength="128"
+      /></label>
+      <div class="full-width">
+        <button class="primary" [disabled]="busy()">Cambiar contraseña</button>
+      </div>
+    </form>
+    <h3>Sesiones</h3>
+    <ul class="session-list">
+      @for(session of sessions();track session.id){
+      <li>
+        <div>
+          <strong>{{session.current?'Sesión actual':'Otra sesión'}}</strong
+          ><span
+            >Creada {{session.created_at|localDate:true}} · Expira
+            {{session.expires_at|localDate:true}}</span
+          >
+        </div>
+        @if(!session.current){<button (click)="revoke(session.id)">
+          Revocar</button
+        >}
+      </li>
+      }
+    </ul>
+    } @else{
+    <h2>Exportaciones</h2>
+    <p>
+      Los documentos se generan con datos persistidos del proyecto y la release
+      seleccionados. Puedes aplicar filtros de detalle y elegir PDF o Excel.
+    </p>
+    <a class="button primary" routerLink="/informes">Abrir centro de informes</a
+    >}
+  </section>
+</div>
+<t-editor
+  title="Crear usuario"
+  [fields]="userFields"
+  [relations]="relations()"
+  (saved)="createUser($event)"
+/>

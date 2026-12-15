@@ -1,0 +1,37 @@
+
+> traceqa@0.1.0 test:e2e
+> playwright test
+
+
+Running 26 tests using 1 worker
+
+(node:2808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 390px light (8.4s)
+  ✓   2 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 390px dark (7.3s)
+  ✓   3 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 768px light (7.0s)
+  ✓   4 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 768px dark (7.1s)
+  ✓   5 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1440px light (7.5s)
+  ✓   6 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1440px dark (7.2s)
+  ✓   7 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1920px light (8.0s)
+  ✓   8 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1920px dark (8.0s)
+  ✓   9 tests/navigation.spec.ts:72:1 › modo sistema responde al dispositivo y persiste (741ms)
+  ✓  10 tests/traceqa.spec.ts:50:1 › inicio y cierre de sesión (880ms)
+  ✓  11 tests/traceqa.spec.ts:60:1 › requisito, caso vinculado, ejecución y defecto con persistencia (2.4s)
+  ✓  12 tests/traceqa.spec.ts:158:1 › filtros, detalle y paginación de matriz (664ms)
+  ✓  13 tests/traceqa.spec.ts:176:1 › quality gates bloquean aprobación sin evidencia suficiente (1.2s)
+  ✓  14 tests/traceqa.spec.ts:208:1 › descarga PDF y Excel (1.0s)
+  ✓  15 tests/traceqa.spec.ts:228:1 › perfil, formato, tema y preferencias persistentes (946ms)
+  ✓  16 tests/traceqa.spec.ts:244:1 › importación JSON operativa sin conexión externa ficticia (565ms)
+  ✓  17 tests/traceqa.spec.ts:266:1 › contexto de proyecto se conserva entre módulos (514ms)
+  ✓  18 tests/traceqa.spec.ts:282:5 › revisión visual 1440px light (1.1s)
+  ✓  19 tests/traceqa.spec.ts:282:5 › revisión visual 1440px dark (1.0s)
+  ✓  20 tests/traceqa.spec.ts:282:5 › revisión visual 1920px light (1.2s)
+  ✓  21 tests/traceqa.spec.ts:282:5 › revisión visual 1920px dark (1.8s)
+  ✓  22 tests/traceqa.spec.ts:282:5 › revisión visual 768px light (1.1s)
+  ✓  23 tests/traceqa.spec.ts:282:5 › revisión visual 768px dark (1.2s)
+  ✓  24 tests/traceqa.spec.ts:282:5 › revisión visual 390px light (2.0s)
+  ✓  25 tests/traceqa.spec.ts:282:5 › revisión visual 390px dark (1.5s)
+  ✓  26 tests/traceqa.spec.ts:310:1 › archivo con confirmación y teclado (1.2s)
+
+  26 passed (1.4m)

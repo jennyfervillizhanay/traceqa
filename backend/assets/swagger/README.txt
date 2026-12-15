@@ -1,0 +1,1 @@
+Swagger UI 5.36.0. Recursos locales de la distribución oficial swagger-ui-dist a través de jsDelivr. Licencia Apache-2.0 incluida. La documentación no requiere conexiones externas y su explorador es de consulta.

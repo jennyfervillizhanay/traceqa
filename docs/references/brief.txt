@@ -1,0 +1,635 @@
+# PROYECTO 04 — TRACEQA
+
+## 1. Rol y objetivo
+
+Actúa como un equipo senior de ingeniería de software especializado en arquitectura full stack, desarrollo frontend, backend, Quality Assurance, UX/UI, DevSecOps y gestión de proyectos tecnológicos.
+
+Desarrolla TraceQA, una plataforma profesional de aseguramiento de calidad del software, trazabilidad de requisitos, gestión de pruebas, seguimiento de defectos y evaluación de la preparación de entregas.
+
+El resultado debe ser una aplicación funcional, mantenible, segura, escalable y técnicamente coherente, adecuada para un portafolio profesional de PMO IT e ingeniería de software.
+
+No desarrolles una landing page ni un dashboard exclusivamente decorativo.
+
+## 2. Inspección obligatoria del proyecto existente
+
+Antes de implementar cambios:
+
+- Inspecciona completamente el directorio de trabajo abierto en Visual Studio Code.
+- Revisa los archivos index.html y styles.css existentes.
+- Inspecciona la carpeta TraceQA y cualquier contenido previo.
+- Comprueba las dependencias, herramientas instaladas y configuración de Git.
+- Identifica código reutilizable, problemas y funcionalidades pendientes.
+- Trabaja sobre el proyecto existente.
+- No generes otro proyecto duplicado.
+- No elimines archivos existentes sin comprobar previamente su utilidad.
+- No sobrescribas trabajo ajeno o cambios no relacionados.
+- No publiques nada en GitHub sin autorización expresa.
+
+Migra progresivamente el prototipo HTML y CSS hacia una arquitectura profesional de componentes.
+
+## 3. Diseño visual obligatorio
+
+Utiliza como referencia principal la imagen definitiva de TraceQA adjunta.
+
+Reproduce fielmente su identidad visual, composición, distribución, proporciones, densidad de información, navegación superior, tablas, indicadores, paneles de detalle y jerarquía tipográfica.
+
+Utiliza exclusivamente el último logotipo corporativo adjunto como identidad oficial de TraceQA.
+
+No inventes otro logo ni recuperes el anterior logo verde petróleo.
+
+Genera los recursos necesarios del logotipo en SVG y PNG, incluyendo isotipo, versión horizontal, favicon y variantes compatibles con fondos claros y oscuros, respetando su diseño original.
+
+Paleta de referencia:
+
+- Azul marino: #0B1935.
+- Azul corporativo: #075BE7.
+- Fondo claro: #F5F7FA.
+- Superficies: #FFFFFF.
+- Verde de validación: #21864B.
+- Naranja de advertencia: #DD6323.
+- Rojo semántico para errores y defectos críticos.
+- Escala de grises neutros para bordes y textos secundarios.
+
+Emplea Inter como tipografía principal e IBM Plex Mono para referencias técnicas, identificadores y registros.
+
+Utiliza fuentes locales cuando sea posible.
+
+Evita degradados excesivos, efectos luminosos, ilustraciones innecesarias, sombras exageradas, emojis, fondos decorativos y tarjetas sobredimensionadas.
+
+La aplicación debe transmitir precisión, fiabilidad y capacidad de análisis.
+
+## 4. Sistema de diseño
+
+Implementa un sistema centralizado de design tokens para:
+
+- Colores semánticos.
+- Tipografía.
+- Espaciado.
+- Bordes.
+- Radios.
+- Sombras.
+- Estados interactivos.
+- Capas y z-index.
+- Breakpoints.
+- Visualización de datos.
+
+Crea componentes reutilizables para navegación, tablas, formularios, selectores, filtros, pestañas, indicadores, diálogos, notificaciones, gráficos, paginación y paneles laterales.
+
+Utiliza iconos SVG consistentes mediante una biblioteca como Lucide.
+
+Implementa tres modos de apariencia:
+
+1. Claro.
+2. Oscuro.
+3. Sistema.
+
+El modo sistema debe reaccionar a cambios en las preferencias del sistema operativo. Guarda la selección del usuario y evita destellos del tema incorrecto durante la carga.
+
+Todos los componentes deben funcionar correctamente en los tres modos.
+
+Diseña para resoluciones de escritorio de 1440 y 1920 píxeles, portátiles, tabletas y móviles.
+
+No permitas desbordamientos horizontales de la página completa. Las tablas extensas podrán tener desplazamiento interno controlado.
+
+## 5. Arquitectura técnica
+
+Utiliza, salvo incompatibilidad justificada con el proyecto existente:
+
+Frontend:
+- Angular.
+- TypeScript en modo estricto.
+- HTML semántico.
+- CSS modular.
+- Componentes standalone.
+- Lazy loading por módulos funcionales.
+- Formularios reactivos.
+- Servicios tipados.
+- Gestión coherente del estado.
+
+Backend:
+- Python.
+- FastAPI.
+- Pydantic.
+- SQLAlchemy.
+- Alembic.
+- API REST versionada.
+
+Persistencia:
+- PostgreSQL.
+- Restricciones de integridad.
+- Claves primarias y foráneas.
+- Índices justificados.
+- Transacciones.
+- Migraciones reproducibles.
+
+Infraestructura:
+- Docker Compose.
+- Configuración mediante variables de entorno.
+- Health checks.
+- Scripts de inicialización.
+- Entornos independientes de desarrollo y pruebas.
+
+Organiza el código por funcionalidades y responsabilidades. Evita abstracciones innecesarias y archivos monolíticos.
+
+Las versiones de las dependencias deben ser estables, compatibles y verificadas. No instales paquetes innecesarios.
+
+## 6. Módulos funcionales
+
+### 6.1. Visión general
+
+Implementa el dashboard principal siguiendo el diseño aprobado.
+
+Incluye:
+
+- Requisitos cubiertos y totales.
+- Casos de prueba planificados.
+- Pruebas ejecutadas.
+- Pruebas aprobadas.
+- Pruebas fallidas y pendientes.
+- Defectos abiertos.
+- Defectos críticos.
+- Matriz de trazabilidad.
+- Distribución de ejecuciones.
+- Quality Gates.
+- Incidencias prioritarias.
+- Estado de preparación de la entrega.
+- Actividad reciente.
+
+Los indicadores deben obtenerse de la API y calcularse sobre datos persistidos, no mediante valores HTML fijos.
+
+### 6.2. Proyectos
+
+Permite crear, editar, consultar y archivar proyectos.
+
+Incluye responsables, descripción, estado, versiones asociadas y fechas relevantes.
+
+El contexto del proyecto seleccionado debe mantenerse al navegar entre módulos.
+
+### 6.3. Requisitos
+
+Implementa gestión completa de requisitos funcionales y no funcionales.
+
+Incluye:
+
+- Identificador único.
+- Título y descripción.
+- Criterios de aceptación.
+- Prioridad.
+- Área funcional.
+- Responsable.
+- Estado.
+- Versión asociada.
+- Casos de prueba vinculados.
+- Historial de cambios.
+
+Implementa filtros, búsquedas, ordenación, paginación y panel de detalle.
+
+### 6.4. Casos de prueba
+
+Permite crear, modificar, consultar y archivar casos de prueba.
+
+Incluye precondiciones, pasos, resultados esperados, tipo de prueba, prioridad, requisitos relacionados y suites.
+
+Diferencia entre pruebas manuales y automatizadas.
+
+Implementa validaciones de integridad en sus relaciones.
+
+### 6.5. Ejecuciones
+
+Implementa gestión de ciclos y ejecuciones de pruebas.
+
+Estados:
+
+- Pendiente.
+- En ejecución.
+- Aprobada.
+- Fallida.
+- Bloqueada.
+- Omitida.
+
+Registra fechas, duración, entorno, resultado esperado, resultado obtenido, evidencias y responsable.
+
+Añade historial de ejecuciones, tendencias, distribución por suite y análisis de fallos.
+
+### 6.6. Defectos
+
+Implementa un sistema de gestión de incidencias con:
+
+- Identificador.
+- Título.
+- Descripción.
+- Severidad.
+- Prioridad.
+- Estado.
+- Responsable.
+- Pasos de reproducción.
+- Resultado esperado y obtenido.
+- Evidencias.
+- Caso de prueba asociado.
+- Requisito asociado.
+- Release afectada.
+- Historial.
+
+Diferencia severidad de prioridad.
+
+Valida las transiciones de estado mediante reglas de negocio.
+
+### 6.7. Trazabilidad
+
+Desarrolla una matriz de trazabilidad real que permita relacionar:
+
+Requisito → Caso de prueba → Ejecución → Defecto → Release.
+
+Incluye una vista tabular y una vista gráfica de relaciones.
+
+Detecta automáticamente requisitos sin cobertura, pruebas sin vinculación, defectos asociados y relaciones incompletas.
+
+Permite consultar el impacto de un cambio de requisito sobre los casos de prueba y entregas relacionadas.
+
+### 6.8. Quality Gates
+
+Implementa un motor de evaluación de criterios de salida configurable por proyecto y release.
+
+Criterios iniciales:
+
+- Cobertura mínima de requisitos.
+- Tasa mínima de aprobación.
+- Número máximo de defectos críticos abiertos.
+- Nivel mínimo de trazabilidad.
+- Finalización de pruebas obligatorias.
+
+Los límites deben ser configurables, no constantes incrustadas en la interfaz.
+
+Cada criterio debe mostrar valor esperado, valor obtenido, resultado y evidencia.
+
+Una release no podrá declararse aprobada mientras incumpla criterios obligatorios.
+
+### 6.9. Releases
+
+Implementa gestión de versiones y preparación de entregas.
+
+Incluye:
+
+- Versión.
+- Alcance.
+- Responsable.
+- Fecha objetivo.
+- Cronograma.
+- Estado.
+- Indicadores de calidad.
+- Defectos pendientes.
+- Criterios de salida.
+- Evidencias de validación.
+- Historial de decisiones.
+
+Incluye una vista de cronograma con actividades, dependencias, progreso y fechas.
+
+### 6.10. Integraciones CI/CD
+
+Implementa importación validada de resultados de pruebas en formatos compatibles, como JUnit XML y JSON.
+
+Prepara una integración documentada con GitHub Actions.
+
+Distingue claramente entre integraciones configuradas, simuladas y realmente operativas.
+
+No muestres estados de conexión ficticios.
+
+No solicites ni almacenes tokens reales innecesariamente.
+
+### 6.11. Auditoría
+
+Registra operaciones relevantes:
+
+- Creación y modificación de registros.
+- Cambios de estado.
+- Ejecuciones.
+- Evaluaciones de Quality Gates.
+- Decisiones de entrega.
+- Cambios de configuración.
+- Acciones administrativas.
+
+Incluye usuario, fecha, entidad, acción y resultado.
+
+No almacenes contraseñas, tokens ni información sensible en los registros.
+
+Protege el historial frente a modificaciones desde usuarios ordinarios.
+
+## 7. Perfil y configuración
+
+Implementa una página de perfil completa.
+
+Incluye:
+
+- Nombre.
+- Apellidos.
+- Correo electrónico.
+- Avatar o iniciales.
+- Rol.
+- Preferencias de idioma.
+- Zona horaria.
+- Formato de fecha.
+- Apariencia.
+- Cambio de contraseña.
+- Gestión de sesiones, cuando proceda.
+
+Implementa una sección de configuración organizada en categorías:
+
+- General.
+- Apariencia.
+- Usuarios y permisos.
+- Proyectos.
+- Quality Gates.
+- Notificaciones.
+- Integraciones.
+- Seguridad.
+- Exportaciones.
+
+Las configuraciones deben persistir y producir efectos reales.
+
+No incluyas botones decorativos o funcionalidades inexistentes presentadas como operativas.
+
+## 8. Informes y exportaciones
+
+Desarrolla un centro de informes profesional.
+
+Tipos de informes:
+
+- Informe ejecutivo de calidad.
+- Informe de cobertura de requisitos.
+- Informe de ejecución de pruebas.
+- Informe de defectos.
+- Matriz de trazabilidad.
+- Evaluación de Quality Gates.
+- Informe de preparación de release.
+- Informe de auditoría.
+
+Exportación PDF:
+
+Utiliza ReportLab u otra solución mantenida y compatible.
+
+Genera documentos con logotipo corporativo, portada cuando corresponda, fecha, proyecto, release, indicadores, gráficos, tablas, numeración de páginas y conclusiones basadas en los datos.
+
+Comprueba que no existan textos cortados, tablas desbordadas, solapamientos ni páginas vacías.
+
+Exportación Excel:
+
+Utiliza OpenPyXL.
+
+Incluye hojas diferenciadas, encabezados, filtros, paneles inmovilizados, anchos de columna adecuados, formatos numéricos, fechas, formato condicional y fórmulas válidas cuando proceda.
+
+Protege las exportaciones frente a inyección de fórmulas procedentes de datos introducidos por usuarios.
+
+Los archivos deben generarse mediante datos reales de la base de datos y respetar los filtros seleccionados.
+
+## 9. Seguridad
+
+Aplica seguridad desde el diseño y defensa en profundidad, utilizando OWASP ASVS y OWASP Top 10 como referencias.
+
+Implementa:
+
+- Autenticación segura.
+- Contraseñas almacenadas mediante Argon2id.
+- Control de acceso basado en roles.
+- Autorización en el backend para cada recurso protegido.
+- Validación de entradas.
+- Consultas parametrizadas mediante ORM.
+- Protección frente a XSS.
+- Protección CSRF cuando corresponda.
+- Política CORS restrictiva.
+- Content Security Policy.
+- Cabeceras de seguridad.
+- Cookies HttpOnly y SameSite cuando se utilicen sesiones.
+- Cookies Secure en entornos HTTPS.
+- Expiración y revocación de sesiones.
+- Limitación de intentos de autenticación.
+- Gestión segura de errores.
+- Límites de tamaño para archivos y solicitudes.
+- Validación de archivos importados.
+- Procesamiento seguro de XML sin entidades externas.
+- Gestión de secretos mediante variables de entorno.
+- Principio de mínimo privilegio.
+- Auditoría de dependencias.
+
+No incluyas credenciales reales, contraseñas fijas inseguras, tokens ni secretos dentro del código fuente.
+
+Crea un archivo .env.example sin información sensible.
+
+Mantén los servicios locales vinculados a localhost cuando corresponda.
+
+No expongas PostgreSQL públicamente.
+
+Ejecuta los contenedores con usuarios no privilegiados cuando sea viable.
+
+Documenta las diferencias entre la configuración local y una futura configuración de producción con HTTPS.
+
+No afirmes que la aplicación es invulnerable. Documenta las medidas aplicadas y los riesgos residuales.
+
+Las pruebas de seguridad deben limitarse al entorno propio y autorizado de TraceQA.
+
+## 10. Accesibilidad y experiencia de usuario
+
+Aplica WCAG 2.2 nivel AA como objetivo de diseño y verificación.
+
+Comprueba:
+
+- Contraste de colores.
+- Navegación por teclado.
+- Indicadores visibles de foco.
+- Etiquetas accesibles.
+- Jerarquía semántica.
+- Formularios.
+- Diálogos.
+- Lectores de pantalla.
+- Preferencia de movimiento reducido.
+
+Los estados no deben depender exclusivamente del color.
+
+Implementa estados de carga, error, contenido vacío y ausencia de resultados.
+
+Evita mensajes técnicos incomprensibles para el usuario.
+
+## 11. Datos de demostración
+
+Genera un conjunto reproducible de datos ficticios para demostrar las funcionalidades.
+
+Incluye varios proyectos, requisitos, casos de prueba, suites, ejecuciones, defectos y releases relacionados de manera coherente.
+
+Utiliza un proyecto de referencia denominado Portal de Clientes.
+
+Todos los indicadores deben coincidir matemáticamente entre dashboard, módulos, informes y exportaciones.
+
+Diferencia explícitamente datos de demostración y datos reales.
+
+No presentes resultados ficticios como pruebas reales de sistemas externos.
+
+## 12. Pruebas obligatorias
+
+Implementa y ejecuta:
+
+Backend:
+
+- Pruebas unitarias.
+- Pruebas de integración.
+- Pruebas de endpoints.
+- Validación de esquemas.
+- Reglas de negocio.
+- Autenticación.
+- Autorización.
+- Integridad de relaciones.
+- Cálculo de indicadores.
+- Evaluación de Quality Gates.
+- Generación de informes.
+
+Frontend:
+
+- Pruebas de componentes.
+- Servicios.
+- Formularios.
+- Navegación.
+- Estados de error.
+- Persistencia de preferencias.
+- Temas claro, oscuro y sistema.
+
+End-to-end con Playwright:
+
+- Inicio y cierre de sesión.
+- Creación de requisitos.
+- Creación y vinculación de casos de prueba.
+- Registro de ejecuciones.
+- Gestión de defectos.
+- Trazabilidad.
+- Evaluación de Quality Gates.
+- Descarga PDF.
+- Descarga Excel.
+- Configuración de perfil.
+- Navegación responsive.
+
+Incluye comprobaciones de accesibilidad automatizadas mediante axe-core.
+
+Realiza revisión visual en diferentes resoluciones.
+
+Aísla las bases de datos de pruebas respecto al entorno de desarrollo.
+
+No modifiques datos existentes durante las pruebas.
+
+No elimines pruebas para conseguir que el pipeline aparezca en verde.
+
+## 13. Calidad de código
+
+Aplica convenciones coherentes:
+
+- TypeScript estricto.
+- Tipado Python.
+- ESLint.
+- Prettier.
+- Ruff.
+- Nombres descriptivos.
+- Responsabilidades bien delimitadas.
+- Manejo centralizado de errores.
+- Código reutilizable.
+- Documentación de decisiones arquitectónicas.
+
+Evita duplicaciones, código muerto, dependencias innecesarias, comentarios redundantes, archivos temporales y funcionalidades simuladas sin identificar.
+
+El repositorio debe reflejar buenas prácticas de ingeniería y permitir que otro desarrollador comprenda, ejecute y mantenga el proyecto.
+
+Mantén la interfaz y la documentación funcional en español, utilizando terminología técnica inglesa cuando sea habitual en la industria.
+
+## 14. Integración continua
+
+Prepara GitHub Actions para ejecutar:
+
+- Instalación reproducible de dependencias.
+- Análisis estático.
+- Verificación de tipos.
+- Pruebas frontend.
+- Pruebas backend.
+- Pruebas E2E.
+- Auditoría de dependencias.
+- Compilación de producción.
+
+El pipeline debe fallar cuando falle una comprobación obligatoria.
+
+No realices push, despliegues ni publicaciones sin autorización expresa.
+
+## 15. Documentación
+
+Crea un README.md profesional en español con:
+
+- Descripción del producto.
+- Problema que resuelve.
+- Arquitectura.
+- Stack tecnológico.
+- Funcionalidades.
+- Capturas reales de la aplicación.
+- Modelo de datos.
+- Instrucciones de instalación.
+- Configuración local.
+- Ejecución de pruebas.
+- Generación de informes.
+- Consideraciones de seguridad.
+- Limitaciones conocidas.
+
+Documenta las decisiones técnicas relevantes en docs/architecture/.
+
+Incluye SECURITY.md, documentación de API y configuración de variables de entorno.
+
+No inventes certificaciones, resultados de pruebas, integraciones o métricas de rendimiento.
+
+## 16. Criterios de finalización
+
+No consideres terminado el proyecto hasta haber comprobado:
+
+- Arranque correcto del frontend y backend.
+- Conexión con PostgreSQL.
+- Migraciones ejecutadas.
+- Datos de demostración cargados.
+- Navegación funcional.
+- Persistencia de cambios.
+- Coherencia entre indicadores.
+- Autenticación y permisos.
+- Apariencia clara, oscura y sistema.
+- Fidelidad al diseño aprobado.
+- Logotipo corporativo correcto.
+- Generación y descarga de PDF y Excel.
+- Ausencia de errores no controlados en consola.
+- Pruebas automatizadas ejecutadas.
+- Compilación de producción satisfactoria.
+- Documentación actualizada.
+
+## 17. Forma de trabajo
+
+Ejecuta el desarrollo por fases:
+
+1. Auditoría del proyecto existente.
+2. Definición arquitectónica.
+3. Sistema de diseño y componentes.
+4. Modelo de datos y migraciones.
+5. API y lógica de negocio.
+6. Autenticación y permisos.
+7. Implementación de módulos.
+8. Configuración y perfil.
+9. Informes y exportaciones.
+10. Pruebas y revisión de seguridad.
+11. Revisión visual.
+12. Documentación final.
+
+Implementa las fases, no te limites a describirlas.
+
+Resuelve los errores que aparezcan durante el desarrollo y vuelve a ejecutar las comprobaciones correspondientes.
+
+Al finalizar, entrega un informe verificable con:
+
+- Archivos creados y modificados.
+- Decisiones arquitectónicas.
+- Funcionalidades implementadas.
+- URLs locales.
+- Comandos de ejecución.
+- Resultados reales de las pruebas.
+- Problemas encontrados y resueltos.
+- Medidas de seguridad verificadas.
+- Limitaciones y tareas pendientes.
+
+Trabaja exclusivamente dentro del alcance autorizado del proyecto TraceQA.
+
+Comienza inspeccionando los archivos existentes y conserva como referencia obligatoria las imágenes del diseño y del logotipo adjuntos.

@@ -1,0 +1,18 @@
+{
+  "source": "Geometrías SVG reconstruidas a partir de la referencia aprobada. Ninguna imagen raster incrustada.",
+  "typography": "Inter ExtraBold 800 y Regular 400 convertidas a contornos SVG.",
+  "license": "Inter SIL Open Font License 1.1; licencia incluida en fonts/inter-LICENSE.txt.",
+  "palette": {
+    "navy": "#0B1935",
+    "blue": "#075BE7",
+    "white": "#FFFFFF"
+  },
+  "variants": [
+    "light",
+    "dark",
+    "monochrome",
+    "monochrome-dark"
+  ],
+  "raster_embedded": false,
+  "external_resources": false
+}

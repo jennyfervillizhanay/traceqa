@@ -1,0 +1,18 @@
+
+> traceqa@0.1.0 test:e2e
+> PLAYWRIGHT_NO_COPY_PROMPT=1 playwright test --last-failed
+
+
+Running 5 tests using 1 worker
+
+(node:19759) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 390px light (12.6s)
+  ✓  2 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1440px light (16.3s)
+  ✓  3 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1440px dark (2.3m)
+  ✓  4 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1920px light (1.9m)
+  ✓  5 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1920px dark (2.6m)
+
+  Slow test file: tests/navigation.spec.ts (7.2m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  5 passed (7.3m)

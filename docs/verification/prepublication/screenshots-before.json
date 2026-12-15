@@ -1,0 +1,102 @@
+{
+  "docs/screenshots/auth/login-desktop-dark.png": {
+    "sha256": "1d593d1ed4cebaf2cf637bf865232f1d140bc236b97a9acd6025b334324055c4",
+    "mtime_ns": 1797012559293449084
+  },
+  "docs/screenshots/auth/login-desktop-light.png": {
+    "sha256": "25b6245b2b4c509ab25e9cb820260ba9e361ae0eaf151cc1284b3e2c65b3bf61",
+    "mtime_ns": 1797012548276765842
+  },
+  "docs/screenshots/auth/login-laptop-dark.png": {
+    "sha256": "67ca41d11aaaf73d8dc9a49c716a6b657d066aada7cf43f64f8c826ef0c5c943",
+    "mtime_ns": 1797012600422252327
+  },
+  "docs/screenshots/auth/login-laptop-light.png": {
+    "sha256": "62640b9f5b7683b188be98882e40bd0487b775417013aee7ccdc21dbaa0925b6",
+    "mtime_ns": 1797012569069451751
+  },
+  "docs/screenshots/auth/login-mobile-dark.png": {
+    "sha256": "ce627d582b945be526e948d8a8536f64d25e0e956cdde009e033d80e696a8d2d",
+    "mtime_ns": 1797012710902380185
+  },
+  "docs/screenshots/auth/login-mobile-light.png": {
+    "sha256": "51d1cf5c313c1ed6679faaf0469e0b0267b27cf07312625b8aedd21980352375",
+    "mtime_ns": 1797012695759202371
+  },
+  "docs/screenshots/auth/login-tablet-dark.png": {
+    "sha256": "5f272c3b7927b9317738c2fc0342e0a734e48355ab7de2ee025318a2bef6c965",
+    "mtime_ns": 1797012681602498963
+  },
+  "docs/screenshots/auth/login-tablet-light.png": {
+    "sha256": "b01f707b0de762d69586282e4f622e359e41f5ea83f7fc4c3e73247e1e1a81d0",
+    "mtime_ns": 1797012612843488386
+  },
+  "docs/screenshots/dashboard-1440-dark.png": {
+    "sha256": "45b822edc13e880d8a0805dc72ce7224f20cd71fc4f54e3b5c466bd34ef2185a",
+    "mtime_ns": 1797018324530537810
+  },
+  "docs/screenshots/dashboard-1440-light.png": {
+    "sha256": "5cf5c320521db0c690f85caa1d1506584fcb3236831872f7c0165a3b9f7843d6",
+    "mtime_ns": 1797018323588142936
+  },
+  "docs/screenshots/dashboard-1920-dark.png": {
+    "sha256": "ba0478cf8b58a3d748fc5504b3fe23d0d0c861b21c7776aa5c9c5cc4b09be6c7",
+    "mtime_ns": 1797018326737295683
+  },
+  "docs/screenshots/dashboard-1920-light.png": {
+    "sha256": "bafb032cdf40bae15b9fb7e8307f4a0b8612b94d53731285130e3d2f5fbe698a",
+    "mtime_ns": 1797018325712400971
+  },
+  "docs/screenshots/dashboard-390-dark.png": {
+    "sha256": "eacd35c7745f7f22dc7c7ae05d1b79aa6d7514e342381e786342252885b6dd25",
+    "mtime_ns": 1797018330772625818
+  },
+  "docs/screenshots/dashboard-390-light.png": {
+    "sha256": "ee57ffcd7130bf3bcd77eef4c09df8c77fa812c346fe20fe807ab87e7eac466a",
+    "mtime_ns": 1797018329789486822
+  },
+  "docs/screenshots/dashboard-768-dark.png": {
+    "sha256": "e3a914a2bcae8de36f39137f0a91d43b366d187fa2d0881905c614fe6199361b",
+    "mtime_ns": 1797018328788155654
+  },
+  "docs/screenshots/dashboard-768-light.png": {
+    "sha256": "c9a49b77f0541bbfe40e2742c89677c645a066801f60361b5ecd2cdefd0f02f0",
+    "mtime_ns": 1797018327750327517
+  },
+  "docs/screenshots/login-simple/login-desktop-dark.png": {
+    "sha256": "92dc090af688ded2b86f3c891a0e08e83dcffbb87d3dc8761c95e1c27a27dbed",
+    "mtime_ns": 1797018258360342908
+  },
+  "docs/screenshots/login-simple/login-desktop-light.png": {
+    "sha256": "92dc090af688ded2b86f3c891a0e08e83dcffbb87d3dc8761c95e1c27a27dbed",
+    "mtime_ns": 1797018257854304223
+  },
+  "docs/screenshots/login-simple/login-final.png": {
+    "sha256": "19a5285b8097f5292491c9695cccc5bda5e9c2966e2b19714a5346bcc479a753",
+    "mtime_ns": 1797032907047656646
+  },
+  "docs/screenshots/login-simple/login-laptop-dark.png": {
+    "sha256": "76eb5b1e0d523b4ca588e8509e0e99b2a63e16560cab9dc7bcc66ef20c86f779",
+    "mtime_ns": 1797018259173450070
+  },
+  "docs/screenshots/login-simple/login-laptop-light.png": {
+    "sha256": "76eb5b1e0d523b4ca588e8509e0e99b2a63e16560cab9dc7bcc66ef20c86f779",
+    "mtime_ns": 1797018258775101986
+  },
+  "docs/screenshots/login-simple/login-mobile-dark.png": {
+    "sha256": "ba457bbe72d4a261dc47e9c4a86c335bb5a541d59f5811fe4246d75396fe00ef",
+    "mtime_ns": 1797018260612835273
+  },
+  "docs/screenshots/login-simple/login-mobile-light.png": {
+    "sha256": "ba457bbe72d4a261dc47e9c4a86c335bb5a541d59f5811fe4246d75396fe00ef",
+    "mtime_ns": 1797018260262137027
+  },
+  "docs/screenshots/login-simple/login-tablet-dark.png": {
+    "sha256": "bde1bbbf70b3ea61b1da90d0768d2b0f7739e550e95c9f9fe4d8845c0e2c72fe",
+    "mtime_ns": 1797018259919703173
+  },
+  "docs/screenshots/login-simple/login-tablet-light.png": {
+    "sha256": "bde1bbbf70b3ea61b1da90d0768d2b0f7739e550e95c9f9fe4d8845c0e2c72fe",
+    "mtime_ns": 1797018259554132404
+  }
+}

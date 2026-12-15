@@ -1,0 +1,32 @@
+{
+  "pdf_pages": 9,
+  "logo_images_first_page": 1,
+  "page_issues": [],
+  "excel_sheets": {
+    "Resumen": {
+      "rows": 24,
+      "filter": "B6:C20",
+      "frozen": "C7",
+      "charts": 1,
+      "print_area": "'Resumen'!$B$2:$L$25"
+    },
+    "Trazabilidad": {
+      "rows": 127,
+      "filter": "B6:I127",
+      "frozen": "C7",
+      "charts": 0,
+      "print_area": "'Trazabilidad'!$B$2:$I$127"
+    },
+    "Quality Gates": {
+      "rows": 11,
+      "filter": "B6:F11",
+      "frozen": "C7",
+      "charts": 0,
+      "print_area": "'Quality Gates'!$B$2:$F$11"
+    }
+  },
+  "planned": 241,
+  "reconciliation_from_sources": 0,
+  "formula": "=C9-C10-C13",
+  "native_office_recalculation_verified": false
+}

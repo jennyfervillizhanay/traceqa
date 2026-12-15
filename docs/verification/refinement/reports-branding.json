@@ -1,0 +1,15 @@
+{
+  "pdf_pages": 9,
+  "pdf_logo_images": 1,
+  "page_issues": [],
+  "excel_logo_count": 1,
+  "excel_embedded_logo_mode": "RGBA",
+  "excel_embedded_logo_width": 3200,
+  "excel_alpha_range": [
+    0,
+    255
+  ],
+  "planned": 240,
+  "reconciliation": 0,
+  "formula": "=C9-C10-C13"
+}

@@ -1,0 +1,10 @@
+{
+  "all_domain_records_preserved_except_acceptance": true,
+  "new_executions_created": 0,
+  "execution_results_changed": false,
+  "enriched_requirements": 132,
+  "relationships_verified": 691,
+  "scopes_verified": 4,
+  "backup_private_and_ignored": true,
+  "database_volume_preserved": true
+}

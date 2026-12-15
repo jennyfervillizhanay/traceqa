@@ -1,0 +1,12 @@
+{
+  "backend_sqlite_passed": 56,
+  "backend_postgresql_passed": 56,
+  "angular_unit_passed": 15,
+  "playwright_initial_passed": 35,
+  "playwright_initial_timeouts": 5,
+  "playwright_directed_rerun_passed": 5,
+  "playwright_unique_scenarios_passed": 40,
+  "login_viewports_and_themes": 8,
+  "navigation_route_width_theme_combinations": 136,
+  "assertions_removed": false
+}

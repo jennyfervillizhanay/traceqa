@@ -1,0 +1,250 @@
+@if(config){
+<section class="page-heading">
+  <div class="accented">
+    <h1>{{config.title}}</h1>
+    <p>{{config.description}}</p>
+  </div>
+  @if(api.user()?.role!=='viewer'){<button class="primary" (click)="open()">
+    <t-icon name="plus" />{{newLabel()}}</button
+  >}
+</section>
+<nav class="subnav" aria-label="Módulos relacionados">
+  <a routerLink="/requisitos">Requisitos</a
+  ><a routerLink="/pruebas">Casos de prueba</a><a routerLink="/suites">Suites</a
+  ><a routerLink="/ciclos">Ciclos</a><a routerLink="/ejecuciones">Ejecuciones</a
+  ><a routerLink="/releases">Releases</a
+  ><a routerLink="/cronograma">Cronograma</a>
+</nav>
+@if(module === "ejecuciones"){<t-execution-analysis />} @if(module ===
+"cronograma"){<t-timeline [items]="items()" />}
+<section class="panel">
+  <div class="toolbar">
+    <label class="search"
+      ><t-icon name="search" /><input
+        aria-label="Buscar registros"
+        placeholder="Buscar por identificador o descripción…"
+        [(ngModel)]="query"
+        (ngModelChange)="filter()" /></label
+    >@if(states().length){<select
+      aria-label="Filtrar por estado"
+      [(ngModel)]="state"
+      (ngModelChange)="filter()"
+    >
+      <option value="">Todos los estados</option>
+      @for(s of states();track s){
+      <option>{{s}}</option>
+      }</select
+    >}@if(module==='requisitos'){<input
+      aria-label="Filtrar por área"
+      placeholder="Área funcional"
+      [(ngModel)]="area"
+      (ngModelChange)="filter()"
+    />}<span class="muted">{{total()}} registros</span
+    ><button
+      class="icon-button"
+      aria-label="Actualizar registros"
+      (click)="load()"
+    >
+      <t-icon name="refresh-cw" />
+    </button>
+  </div>
+  <div
+    class="table-scroll"
+    tabindex="0"
+    role="region"
+    aria-label="Tabla con desplazamiento"
+    [attr.aria-busy]="loading()"
+  >
+    <table>
+      <caption class="sr-only">
+        Listado de {{config.title}}
+      </caption>
+      <thead>
+        <tr>
+          <th
+            [attr.aria-sort]="sort==='id'?(direction==='asc'?'ascending':'descending'):'none'"
+          >
+            <button (click)="order('id')">Referencia</button>
+          </th>
+          @for(col of config.columns;track col[0]){
+          <th
+            [attr.aria-sort]="sort===col[0]?(direction==='asc'?'ascending':'descending'):'none'"
+          >
+            <button (click)="order(col[0])">{{col[1]}}</button>
+          </th>
+          }
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for(row of items();track row.id){
+        <tr [class.selected]="selected()?.id===row.id">
+          <td>
+            <button class="reference text-button" (click)="show(row)">
+              {{row.reference||'PRJ-'+row.id}}
+            </button>
+          </td>
+          @for(col of config.columns;track col[0]){
+          <td>
+            @if(['status','priority','severity','kind'].includes(col[0])){<t-badge
+              [text]="value(row,col[0])"
+            />}@else if(col[0]==='progress'){
+            <div class="timeline-progress">
+              <progress
+                [value]="row['progress']"
+                max="100"
+                [attr.aria-label]="row.title+' progreso'"
+              ></progress
+              ><span>{{row['progress']}} %</span>
+            </div>
+            }@else if(col[0].endsWith('_date')&&row[col[0]]){<span
+              class="nowrap"
+              >{{row[col[0]]|localDate}}</span
+            >}@else{<span [class.long-cell]="col[0]==='title'"
+              >{{value(row,col[0])}}</span
+            >}
+          </td>
+          }
+          <td>
+            <div class="row-actions">
+              <button
+                class="icon-button"
+                aria-label="Consultar registro"
+                (click)="show(row)"
+              >
+                <t-icon name="panel-right-open" /></button
+              >@if(api.user()?.role!=='viewer'){<button
+                class="icon-button"
+                aria-label="Editar registro"
+                (click)="open(row)"
+              >
+                <t-icon name="pencil" /></button
+              ><button
+                class="icon-button"
+                aria-label="Archivar registro"
+                (click)="requestArchive(row)"
+              >
+                <t-icon name="archive" /></button
+              >}
+            </div>
+          </td>
+        </tr>
+        }@empty{
+        <tr>
+          <td [attr.colspan]="config.columns.length+2" class="empty">
+            {{loading()?'Cargando registros…':'No hay registros para este
+            alcance y estos filtros.'}}
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination">
+    <span>Página {{page()}} de {{pages()}} · {{total()}} registros</span>
+    <div>
+      <button [disabled]="page()===1" (click)="changePage(-1)">Anterior</button
+      ><button [disabled]="page()>=pages()" (click)="changePage(1)">
+        Siguiente
+      </button>
+    </div>
+  </div>
+</section>
+@if(selected();as row){
+<section class="panel record-detail">
+  <div class="section-title">
+    <div>
+      <p class="eyebrow">{{row.reference||'PRJ-'+row.id}}</p>
+      <h2>{{row.title}}</h2>
+    </div>
+    <button
+      class="icon-button"
+      aria-label="Cerrar detalle"
+      (click)="selected.set(null)"
+    >
+      <t-icon name="x" />
+    </button>
+  </div>
+  <div class="tabs">
+    <button
+      [class.active]="detailTab()==='Detalle'"
+      (click)="detailTab.set('Detalle')"
+    >
+      Detalle</button
+    ><button
+      [class.active]="detailTab()==='Historial'"
+      (click)="detailTab.set('Historial')"
+    >
+      Historial de cambios
+    </button>
+  </div>
+  @if(detailTab()==='Detalle'){
+  <dl class="record-fields">
+    @for(f of config.fields;track f.key){
+    <div>
+      <dt>{{f.label}}</dt>
+      <dd class="pre-wrap">{{value(row,f.key)}}</dd>
+    </div>
+    }
+  </dl>
+  @if(module==='releases'){
+  <div class="inline-actions">
+    <a class="button outline" routerLink="/quality-gates"
+      >Evaluar criterios de salida</a
+    ><a class="button outline" routerLink="/cronograma">Consultar cronograma</a>
+  </div>
+  }}@else{
+  <ul class="activity-list">
+    @for(h of history();track h.id){
+    <li>
+      <div>
+        <strong>{{h['action']}} · {{h['user']}}</strong
+        ><time>{{h['timestamp']|localDate:true}}</time>
+        <details>
+          <summary>Ver campos modificados</summary>
+          <pre>{{h['changes']|json}}</pre>
+        </details>
+      </div>
+    </li>
+    }@empty{
+    <li>No hay cambios registrados después de la carga inicial.</li>
+    }
+  </ul>
+  }
+</section>
+}
+<t-editor
+  [title]="editing()?'Editar '+config.singular:newLabel()"
+  [fields]="fields()"
+  [relations]="relations()"
+  (saved)="save($event)"
+/>
+<dialog
+  #archiveDialog
+  class="archive-dialog"
+  role="alertdialog"
+  aria-labelledby="archive-title"
+  (cancel)="archiveTarget.set(null)"
+>
+  @if(archiveTarget();as row){
+  <section class="confirm-panel">
+    <h2 id="archive-title">Archivar {{config.singular}}</h2>
+    <p>
+      «{{row.title}}» dejará de formar parte del alcance activo. Se conservarán
+      sus relaciones y su historial.
+    </p>
+    <div class="inline-actions">
+      <button autofocus (click)="cancelArchive()">Cancelar</button
+      ><button class="danger-button" (click)="archive()">
+        Archivar registro
+      </button>
+    </div>
+  </section>
+  }
+</dialog>
+}@else{
+<section class="panel empty">
+  <h1>Página no disponible</h1>
+  <a routerLink="/">Volver al inicio</a>
+</section>
+}

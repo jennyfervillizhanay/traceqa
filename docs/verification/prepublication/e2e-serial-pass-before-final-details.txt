@@ -1,0 +1,58 @@
+
+> traceqa@0.1.0 test:e2e
+> PLAYWRIGHT_NO_COPY_PROMPT=1 playwright test
+
+
+Running 45 tests using 1 worker
+
+(node:63551) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/auth-refinement.spec.ts:22:5 › login centrado desktop preferencia light (782ms)
+  ✓   2 tests/auth-refinement.spec.ts:22:5 › login centrado desktop preferencia dark (320ms)
+  ✓   3 tests/auth-refinement.spec.ts:22:5 › login centrado laptop preferencia light (311ms)
+  ✓   4 tests/auth-refinement.spec.ts:22:5 › login centrado laptop preferencia dark (322ms)
+  ✓   5 tests/auth-refinement.spec.ts:22:5 › login centrado tablet preferencia light (316ms)
+  ✓   6 tests/auth-refinement.spec.ts:22:5 › login centrado tablet preferencia dark (424ms)
+  ✓   7 tests/auth-refinement.spec.ts:22:5 › login centrado mobile preferencia light (345ms)
+  ✓   8 tests/auth-refinement.spec.ts:22:5 › login centrado mobile preferencia dark (340ms)
+  ✓   9 tests/auth-refinement.spec.ts:98:1 › validación y foco del formulario (252ms)
+  ✓  10 tests/auth-refinement.spec.ts:113:1 › teclado, contraseña y atributos de autocompletado (181ms)
+  ✓  11 tests/auth-refinement.spec.ts:139:1 › error genérico sin revelar detalles del servidor (174ms)
+  ✓  12 tests/auth-refinement.spec.ts:160:1 › carga bloquea el envío duplicado y respeta movimiento reducido (189ms)
+  ✓  13 tests/auth-refinement.spec.ts:194:1 › sesión local: rechazo, acceso, persistencia y cierre (1.1s)
+  ✓  14 tests/auth-refinement.spec.ts:253:1 › autocompletado sin eventos permite iniciar sesión (533ms)
+(node:63582) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  15 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 390px light (7.3s)
+  ✓  16 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 390px dark (6.9s)
+  ✓  17 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 768px light (7.0s)
+  ✓  18 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 768px dark (6.9s)
+  ✓  19 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1440px light (6.6s)
+  ✓  20 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1440px dark (6.9s)
+  ✓  21 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1920px light (6.9s)
+  ✓  22 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1920px dark (7.2s)
+  ✓  23 tests/navigation.spec.ts:92:1 › modo sistema responde al dispositivo y persiste (527ms)
+  ✓  24 tests/session-security.spec.ts:34:1 › un 401 retira dashboard, datos y paneles; un nuevo acceso no conserva el aviso (622ms)
+  ✓  25 tests/session-security.spec.ts:53:1 › revocación real del servidor se detecta al volver a la ventana (430ms)
+  ✓  26 tests/session-security.spec.ts:74:1 › cerrar sesión en otra pestaña retira inmediatamente su contenido (614ms)
+  ✓  27 tests/session-security.spec.ts:89:1 › la caducidad informada por el servidor cierra la vista sin interacción (2.8s)
+  ✓  28 tests/session-security.spec.ts:103:1 › una respuesta pendiente después de salir no vuelve a mostrar datos (529ms)
+  ✓  29 tests/traceqa.spec.ts:67:1 › inicio y cierre de sesión (490ms)
+  ✓  30 tests/traceqa.spec.ts:77:1 › requisito, caso vinculado, ejecución y defecto con persistencia (1.5s)
+  ✓  31 tests/traceqa.spec.ts:175:1 › filtros, detalle y paginación de matriz (482ms)
+  ✓  32 tests/traceqa.spec.ts:193:1 › quality gates bloquean aprobación sin evidencia suficiente (936ms)
+  ✓  33 tests/traceqa.spec.ts:225:1 › descarga PDF y Excel (1.0s)
+  ✓  34 tests/traceqa.spec.ts:245:1 › perfil, formato, tema y preferencias persistentes (717ms)
+  ✓  35 tests/traceqa.spec.ts:261:1 › importación JSON operativa sin conexión externa ficticia (458ms)
+  ✓  36 tests/traceqa.spec.ts:283:1 › contexto de proyecto se conserva entre módulos (599ms)
+  ✓  37 tests/traceqa.spec.ts:299:5 › revisión visual 1440px light (832ms)
+  ✓  38 tests/traceqa.spec.ts:299:5 › revisión visual 1440px dark (834ms)
+  ✓  39 tests/traceqa.spec.ts:299:5 › revisión visual 1920px light (803ms)
+  ✓  40 tests/traceqa.spec.ts:299:5 › revisión visual 1920px dark (800ms)
+  ✓  41 tests/traceqa.spec.ts:299:5 › revisión visual 768px light (760ms)
+  ✓  42 tests/traceqa.spec.ts:299:5 › revisión visual 768px dark (892ms)
+  ✓  43 tests/traceqa.spec.ts:299:5 › revisión visual 390px light (793ms)
+  ✓  44 tests/traceqa.spec.ts:299:5 › revisión visual 390px dark (788ms)
+  ✓  45 tests/traceqa.spec.ts:328:1 › archivo con confirmación y teclado (746ms)
+
+  45 passed (1.4m)

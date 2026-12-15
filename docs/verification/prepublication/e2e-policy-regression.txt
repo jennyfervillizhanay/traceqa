@@ -1,0 +1,85 @@
+
+> traceqa@0.1.0 test:e2e
+> PLAYWRIGHT_NO_COPY_PROMPT=1 playwright test tests/auth-refinement.spec.ts tests/navigation.spec.ts tests/traceqa.spec.ts
+
+
+Running 40 tests using 1 worker
+
+(node:55834) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/auth-refinement.spec.ts:22:5 › login centrado desktop preferencia light (438ms)
+  ✓   2 tests/auth-refinement.spec.ts:22:5 › login centrado desktop preferencia dark (324ms)
+  ✓   3 tests/auth-refinement.spec.ts:22:5 › login centrado laptop preferencia light (335ms)
+  ✓   4 tests/auth-refinement.spec.ts:22:5 › login centrado laptop preferencia dark (353ms)
+  ✓   5 tests/auth-refinement.spec.ts:22:5 › login centrado tablet preferencia light (335ms)
+  ✓   6 tests/auth-refinement.spec.ts:22:5 › login centrado tablet preferencia dark (381ms)
+  ✓   7 tests/auth-refinement.spec.ts:22:5 › login centrado mobile preferencia light (320ms)
+  ✓   8 tests/auth-refinement.spec.ts:22:5 › login centrado mobile preferencia dark (325ms)
+  ✓   9 tests/auth-refinement.spec.ts:98:1 › validación y foco del formulario (211ms)
+  ✓  10 tests/auth-refinement.spec.ts:113:1 › teclado, contraseña y atributos de autocompletado (181ms)
+  ✓  11 tests/auth-refinement.spec.ts:139:1 › error genérico sin revelar detalles del servidor (192ms)
+  ✓  12 tests/auth-refinement.spec.ts:160:1 › carga bloquea el envío duplicado y respeta movimiento reducido (210ms)
+  ✓  13 tests/auth-refinement.spec.ts:194:1 › sesión local: rechazo, acceso, persistencia y cierre (882ms)
+  ✓  14 tests/auth-refinement.spec.ts:253:1 › autocompletado sin eventos permite iniciar sesión (442ms)
+(node:55867) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  15 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 390px light (7.3s)
+  ✓  16 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 390px dark (7.0s)
+  ✓  17 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 768px light (7.0s)
+  ✓  18 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 768px dark (7.2s)
+  ✓  19 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1440px light (7.0s)
+  ✓  20 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1440px dark (7.0s)
+  ✓  21 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1920px light (7.7s)
+  ✓  22 tests/navigation.spec.ts:34:5 › navegación y accesibilidad 1920px dark (7.4s)
+  ✓  23 tests/navigation.spec.ts:92:1 › modo sistema responde al dispositivo y persiste (673ms)
+  ✓  24 tests/traceqa.spec.ts:48:1 › inicio y cierre de sesión (529ms)
+  ✓  25 tests/traceqa.spec.ts:58:1 › requisito, caso vinculado, ejecución y defecto con persistencia (2.0s)
+  ✓  26 tests/traceqa.spec.ts:156:1 › filtros, detalle y paginación de matriz (526ms)
+  ✘  27 tests/traceqa.spec.ts:174:1 › quality gates bloquean aprobación sin evidencia suficiente (1.5m)
+(node:58013) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  28 tests/traceqa.spec.ts:206:1 › descarga PDF y Excel (1.8s)
+  ✓  29 tests/traceqa.spec.ts:226:1 › perfil, formato, tema y preferencias persistentes (787ms)
+  ✓  30 tests/traceqa.spec.ts:242:1 › importación JSON operativa sin conexión externa ficticia (486ms)
+  ✓  31 tests/traceqa.spec.ts:264:1 › contexto de proyecto se conserva entre módulos (391ms)
+  ✓  32 tests/traceqa.spec.ts:280:5 › revisión visual 1440px light (790ms)
+  ✓  33 tests/traceqa.spec.ts:280:5 › revisión visual 1440px dark (831ms)
+  ✓  34 tests/traceqa.spec.ts:280:5 › revisión visual 1920px light (873ms)
+  ✓  35 tests/traceqa.spec.ts:280:5 › revisión visual 1920px dark (834ms)
+  ✓  36 tests/traceqa.spec.ts:280:5 › revisión visual 768px light (809ms)
+  ✓  37 tests/traceqa.spec.ts:280:5 › revisión visual 768px dark (788ms)
+  ✓  38 tests/traceqa.spec.ts:280:5 › revisión visual 390px light (880ms)
+  ✓  39 tests/traceqa.spec.ts:280:5 › revisión visual 390px dark (799ms)
+  ✓  40 tests/traceqa.spec.ts:309:1 › archivo con confirmación y teclado (746ms)
+
+
+  1) tests/traceqa.spec.ts:174:1 › quality gates bloquean aprobación sin evidencia suficiente ──────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('dialog').getByRole('alert')
+    Expected substring: "cumplir todos los criterios"
+    Received string:    "Configura y audita los criterios antes de solicitar la aprobación de la entrega."
+    Timeout: 90000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('dialog').getByRole('alert') with timeout 90000ms
+      - waiting for getByRole('dialog').getByRole('alert')
+        180 × locator resolved to <p role="alert" class="error-inline">Configura y audita los criterios antes de solicit…</p>
+            - unexpected value "Configura y audita los criterios antes de solicitar la aprobación de la entrega."
+
+
+      199 |     .getByRole("button", { name: "Guardar", exact: true })
+      200 |     .click();
+    > 201 |   await expect(page.getByRole("dialog").getByRole("alert")).toContainText(
+          |                                                             ^
+      202 |     "cumplir todos los criterios",
+      203 |   );
+      204 |   await page.getByRole("button", { name: "Cerrar formulario" }).click();
+        at /Users/jennyfervillizhanay/Desktop/Proyectos - PMO/Proyecto 04/TraceQA/frontend/tests/traceqa.spec.ts:201:61
+
+    Error Context: test-results/traceqa-quality-gates-bloq-b63d7-ón-sin-evidencia-suficiente/error-context.md
+
+  1 failed
+    tests/traceqa.spec.ts:174:1 › quality gates bloquean aprobación sin evidencia suficiente ───────
+  39 passed (2.8m)
